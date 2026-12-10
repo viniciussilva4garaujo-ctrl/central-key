@@ -1,0 +1,7 @@
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  TZ = "America/Sao_Paulo"

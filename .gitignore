@@ -1,0 +1,7 @@
+# Pasta gerada automaticamente pelo build
+dist/
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+*.log

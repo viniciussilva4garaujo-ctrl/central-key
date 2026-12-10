@@ -1,0 +1,13 @@
+{
+  "name": "mercadao-do-vini",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build automático do site estático Mercadão do Vini (Node.js puro, sem dependências)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
