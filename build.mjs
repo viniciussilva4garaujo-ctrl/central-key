@@ -2,14 +2,13 @@
 /**
  * build.mjs — Gerador estático do Mercadão do Vini (Node.js puro, ZERO dependências)
  *
- * O que este script faz:
- * 1. Lê ofertas.json e src/template.html.
- * 2. Valida todas as ofertas (IDs duplicados, URLs, preços e datas) — se houver erro, cancela o build.
- * 3. Desativa automaticamente ofertas com expiresAt vencido (horário de Brasília).
- * 4. Avisa no log se alguma oferta ativa tiver checkedAt com mais de 3 dias.
- * 5. Atualiza brand.badge com a data de hoje (dd/mm) e o contador "N ofertas ativas" no HTML/SEO.
- * 6. Injeta os dados entre // EMBEDDED_INITIAL_DATA_START e // EMBEDDED_INITIAL_DATA_END.
- * 7. Regenera o JSON-LD (SEO), sitemap.xml (com lastmod de hoje), robots.txt e copia og-cover.jpg para dist/.
+ * Objetivo 1 + Objetivo 2a:
+ * 1. Valida ofertas.json (IDs duplicados, URLs, preços, datas) — bloqueia build se houver erro.
+ * 2. Desativa ofertas com expiresAt vencido (horário de Brasília) e avisa checkedAt > 3 dias.
+ * 3. Atualiza badge, <title>, meta descriptions e JSON-LD da Home preservando EMBEDDED_INITIAL_DATA.
+ * 4. Gera páginas estáticas por categoria (/categoria/<slug>/) e por loja (/loja/<slug>/)
+ *    para grupos com no mínimo 3 ofertas ativas, cada uma com título, descrição, canonical e JSON-LD próprios.
+ * 5. Injeta links das categorias e lojas no rodapé da Home e adiciona todas as URLs no sitemap.xml.
  */
 
 import fs from 'node:fs';
@@ -19,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Caminhos principais
+// Caminhos principais (funciona tanto com src/public quanto com arquivos na raiz)
 const OFERTAS_PATH = path.join(__dirname, 'ofertas.json');
 const TEMPLATE_PATH = fs.existsSync(path.join(__dirname, 'src', 'template.html'))
   ? path.join(__dirname, 'src', 'template.html')
@@ -28,10 +27,8 @@ const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public', 'og-cover.jpg'))
   ? path.join(__dirname, 'public')
   : __dirname;
 const DIST_DIR = path.join(__dirname, 'dist');
+const MIN_OFFERS_FOR_PAGE = 3;
 
-// ---------------------------------------------------------------------------
-// Funções auxiliares de data no horário de Brasília (America/Sao_Paulo)
-// ---------------------------------------------------------------------------
 function getBrasiliaDateParts(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Sao_Paulo',
@@ -45,8 +42,8 @@ function getBrasiliaDateParts(now = new Date()) {
     year: map.year,
     month: map.month,
     day: map.day,
-    isoDate: `${map.year}-${map.month}-${map.day}`, // ex.: 2026-12-10
-    ddmm: `${map.day}/${map.month}`,                // ex.: 10/12
+    isoDate: `${map.year}-${map.month}-${map.day}`,
+    ddmm: `${map.day}/${map.month}`,
   };
 }
 
@@ -55,13 +52,11 @@ function parseExpiresAt(value) {
   const trimmed = value.trim();
   if (!trimmed) return null;
 
-  // Se for só data (YYYY-MM-DD), vale até 23:59:59 no horário de Brasília (UTC-3)
   if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
     const ms = Date.parse(`${trimmed}T23:59:59-03:00`);
     return Number.isNaN(ms) ? NaN : ms;
   }
 
-  // Se já vier com hora/timezone ISO
   const ms = Date.parse(trimmed);
   return Number.isNaN(ms) ? NaN : ms;
 }
@@ -73,11 +68,20 @@ function daysBetweenIsoDates(olderIso, newerIso) {
   return Math.floor((newerMs - olderMs) / 86400000);
 }
 
-// Escapa caracteres especiais para HTML e JSON dentro de <script>
-function escapeHtmlAttr(str) {
-  return String(str)
+function slugify(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
@@ -86,9 +90,57 @@ function safeJsonForScript(obj) {
   return JSON.stringify(obj).replace(/<\//g, '<\\/');
 }
 
-// ---------------------------------------------------------------------------
-// 1. Leitura dos arquivos de entrada
-// ---------------------------------------------------------------------------
+function formatBRL(value) {
+  const n = Number(value) || 0;
+  return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function calcDiscount(offer) {
+  const orig = Number(offer.originalPrice || 0);
+  const promo = Number(offer.promoPrice || 0);
+  if (orig > 0 && promo > 0 && promo < orig) {
+    return Math.round(((orig - promo) / orig) * 100);
+  }
+  if (typeof offer.tag === 'string') {
+    const m = offer.tag.match(/(\d+)\s*%/);
+    if (m) return Number(m[1]);
+  }
+  return 0;
+}
+
+function safeUrl(rawUrl, brand) {
+  try {
+    const u = new URL(rawUrl);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return '#';
+    const host = u.hostname.toLowerCase();
+
+    const applyParams = (paramStr) => {
+      if (!paramStr) return;
+      const clean = String(paramStr).replace(/^[?&]+/, '');
+      const sp = new URLSearchParams(clean);
+      for (const [k, v] of sp.entries()) {
+        if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+      }
+    };
+
+    if (host.includes('nuuvem.com')) {
+      applyParams(brand.nuuvemParams);
+    } else if (host.includes('instant-gaming.com')) {
+      applyParams(brand.instantGamingParams);
+    } else if (Array.isArray(brand.customStores)) {
+      for (const cs of brand.customStores) {
+        if (cs?.domain && host.includes(String(cs.domain).toLowerCase())) {
+          applyParams(cs.params);
+          break;
+        }
+      }
+    }
+    return u.toString();
+  } catch {
+    return '#';
+  }
+}
+
 console.log('🚀 Iniciando build do Mercadão do Vini...\n');
 
 if (!fs.existsSync(OFERTAS_PATH)) {
@@ -96,7 +148,7 @@ if (!fs.existsSync(OFERTAS_PATH)) {
   process.exit(1);
 }
 if (!fs.existsSync(TEMPLATE_PATH)) {
-  console.error('❌ Erro: arquivo src/template.html não encontrado.');
+  console.error('❌ Erro: arquivo template.html (ou src/template.html) não encontrado.');
   process.exit(1);
 }
 
@@ -110,9 +162,6 @@ try {
 
 const templateHtml = fs.readFileSync(TEMPLATE_PATH, 'utf8');
 
-// ---------------------------------------------------------------------------
-// 2. Validação rigorosa do ofertas.json (se falhar, NÃO gera dist/)
-// ---------------------------------------------------------------------------
 const errors = [];
 const warnings = [];
 
@@ -126,12 +175,11 @@ if (!Array.isArray(data?.offers)) {
   errors.push('O campo "offers" está ausente ou não é uma lista (array).');
 }
 
-// Verifica se o template ainda tem os marcadores obrigatórios
 const DATA_MARKER_REGEX =
   /(\/\/ EMBEDDED_INITIAL_DATA_START\s*const INITIAL_DATA = )[\s\S]*?(;\s*\/\/ EMBEDDED_INITIAL_DATA_END)/;
 if (!DATA_MARKER_REGEX.test(templateHtml)) {
   errors.push(
-    'Marcadores // EMBEDDED_INITIAL_DATA_START e // EMBEDDED_INITIAL_DATA_END não encontrados em src/template.html.'
+    'Marcadores // EMBEDDED_INITIAL_DATA_START e // EMBEDDED_INITIAL_DATA_END não encontrados no template.'
   );
 }
 
@@ -141,7 +189,6 @@ if (Array.isArray(data?.offers)) {
   data.offers.forEach((offer, idx) => {
     const label = `Oferta #${idx + 1} (${offer?.id || 'sem id'} - ${offer?.title || 'sem título'})`;
 
-    // ID obrigatório e único
     if (!offer || typeof offer !== 'object') {
       errors.push(`${label}: item inválido.`);
       return;
@@ -154,7 +201,6 @@ if (Array.isArray(data?.offers)) {
       seenIds.add(offer.id);
     }
 
-    // Título e loja obrigatórios
     if (typeof offer.title !== 'string' || !offer.title.trim()) {
       errors.push(`${label}: campo "title" obrigatório.`);
     }
@@ -162,7 +208,6 @@ if (Array.isArray(data?.offers)) {
       errors.push(`${label}: campo "store" obrigatório.`);
     }
 
-    // URL válida (http ou https)
     if (typeof offer.url !== 'string' || !offer.url.trim()) {
       errors.push(`${label}: campo "url" obrigatório.`);
     } else {
@@ -176,7 +221,6 @@ if (Array.isArray(data?.offers)) {
       }
     }
 
-    // Preços válidos
     const promo = Number(offer.promoPrice);
     const orig = Number(offer.originalPrice ?? 0);
 
@@ -192,7 +236,6 @@ if (Array.isArray(data?.offers)) {
       errors.push(`${label}: "promoPrice" (${promo}) está maior que "originalPrice" (${orig}).`);
     }
 
-    // Valida formato de expiresAt (quando preenchido)
     if (offer.expiresAt) {
       const expMs = parseExpiresAt(offer.expiresAt);
       if (Number.isNaN(expMs)) {
@@ -200,7 +243,6 @@ if (Array.isArray(data?.offers)) {
       }
     }
 
-    // Valida formato de checkedAt (quando preenchido)
     if (offer.checkedAt && !/^\d{4}-\d{2}-\d{2}$/.test(String(offer.checkedAt).trim())) {
       errors.push(`${label}: "checkedAt" inválido "${offer.checkedAt}". Use YYYY-MM-DD (ex.: 2026-12-10).`);
     }
@@ -216,9 +258,6 @@ if (errors.length > 0) {
 
 console.log(`✅ Validação OK: ${data.offers.length} ofertas conferidas sem erros.`);
 
-// ---------------------------------------------------------------------------
-// 3. Desativa ofertas vencidas (expiresAt) e checa ofertas antigas (checkedAt > 3 dias)
-// ---------------------------------------------------------------------------
 const now = new Date();
 const today = getBrasiliaDateParts(now);
 const expiredNow = [];
@@ -257,27 +296,10 @@ if (staleChecked.length > 0) {
   console.warn('   (O build continua normalmente — revise esses preços quando puder.)');
 }
 
-// ---------------------------------------------------------------------------
-// 4. Atualiza badge com a data de hoje e calcula métricas dinâmicas
-// ---------------------------------------------------------------------------
 const activeOffers = data.offers.filter((o) => Boolean(o.active));
 const activeCount = activeOffers.length;
+const maxDiscount = Math.max(0, ...activeOffers.map(calcDiscount)) || 90;
 
-// Calcula o maior desconto real entre as ofertas ativas
-let maxDiscount = 0;
-for (const o of activeOffers) {
-  let pct = 0;
-  if (Number(o.originalPrice) > 0 && Number(o.promoPrice) > 0) {
-    pct = Math.round(((Number(o.originalPrice) - Number(o.promoPrice)) / Number(o.originalPrice)) * 100);
-  } else if (typeof o.tag === 'string') {
-    const m = o.tag.match(/(\d+)\s*%/);
-    if (m) pct = Number(m[1]);
-  }
-  if (pct > maxDiscount && pct <= 99) maxDiscount = pct;
-}
-if (maxDiscount === 0) maxDiscount = 90;
-
-// Atualiza brand.badge preservando o texto antes da data
 const currentBadge = String(data.brand.badge || 'Promoções de hoje').trim();
 if (/\d{2}\/\d{2}/.test(currentBadge)) {
   data.brand.badge = currentBadge.replace(/\d{2}\/\d{2}/, today.ddmm);
@@ -288,10 +310,320 @@ if (/\d{2}\/\d{2}/.test(currentBadge)) {
 const siteUrl = String(data.brand.siteUrl || 'https://mercadodovini.netlify.app').replace(/\/+$/, '');
 const brandName = String(data.brand.name || 'Mercadão do Vini').trim();
 
-// ---------------------------------------------------------------------------
-// 5. Regenera JSON-LD (WebSite + ItemList com ofertas ativas)
-// ---------------------------------------------------------------------------
-const jsonLdGraph = {
+const categoryMap = new Map();
+const storeMap = new Map();
+
+for (const o of activeOffers) {
+  const cat = String(o.category || '').trim();
+  if (cat && cat.toLowerCase() !== 'outro') {
+    if (!categoryMap.has(cat)) categoryMap.set(cat, []);
+    categoryMap.get(cat).push(o);
+  }
+  const st = String(o.store || '').trim();
+  if (st) {
+    if (!storeMap.has(st)) storeMap.set(st, []);
+    storeMap.get(st).push(o);
+  }
+}
+
+const categoryPages = [...categoryMap.entries()]
+  .filter(([, list]) => list.length >= MIN_OFFERS_FOR_PAGE)
+  .sort((a, b) => b[1].length - a[1].length)
+  .map(([name, offers]) => ({
+    type: 'categoria',
+    name,
+    slug: slugify(name),
+    path: `/categoria/${slugify(name)}/`,
+    offers,
+  }));
+
+const storePages = [...storeMap.entries()]
+  .filter(([, list]) => list.length >= MIN_OFFERS_FOR_PAGE)
+  .sort((a, b) => b[1].length - a[1].length)
+  .map(([name, offers]) => ({
+    type: 'loja',
+    name,
+    slug: slugify(name),
+    path: `/loja/${slugify(name)}/`,
+    offers,
+  }));
+
+function buildFooterNavHtml() {
+  if (categoryPages.length === 0 && storePages.length === 0) return '';
+
+  const catLinks = categoryPages
+    .map(
+      (p) =>
+        `<a href="${p.path}" class="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-violet-500/40 transition">${escapeHtml(p.name)} <span class="text-slate-500">(${p.offers.length})</span></a>`
+    )
+    .join('\n          ');
+
+  const storeLinks = storePages
+    .map(
+      (p) =>
+        `<a href="${p.path}" class="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-violet-500/40 transition">${escapeHtml(p.name)} <span class="text-slate-500">(${p.offers.length})</span></a>`
+    )
+    .join('\n          ');
+
+  return `
+    <!-- Links estáticos de SEO por categoria e por loja (gerados pelo build.mjs) -->
+    <nav aria-label="Categorias e lojas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 mt-6 border-t border-slate-800/70 grid grid-cols-1 md:grid-cols-2 gap-5">
+      ${
+        catLinks
+          ? `<div>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Explorar por categoria</p>
+        <div class="flex flex-wrap gap-2">
+          ${catLinks}
+        </div>
+      </div>`
+          : ''
+      }
+      ${
+        storeLinks
+          ? `<div>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Explorar por loja</p>
+        <div class="flex flex-wrap gap-2">
+          ${storeLinks}
+        </div>
+      </div>`
+          : ''
+      }
+    </nav>`;
+}
+
+function buildItemListJsonLd(listName, offers) {
+  return {
+    '@type': 'ItemList',
+    name: listName,
+    numberOfItems: offers.length,
+    itemListElement: offers.map((o, index) => {
+      const product = {
+        '@type': 'Product',
+        name: o.title,
+        category: `Video Games > ${o.category || 'Outro'}`,
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'BRL',
+          price: Number(o.promoPrice).toFixed(2),
+          availability: 'https://schema.org/InStock',
+          url: `${siteUrl}/#oferta-${o.id}`,
+          seller: {
+            '@type': 'Organization',
+            name: o.store,
+          },
+        },
+      };
+      if (o.description) product.description = o.description;
+      if (o.image && /^https?:\/\//i.test(o.image)) product.image = o.image;
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: product,
+      };
+    }),
+  };
+}
+
+function renderCollectionPage(page) {
+  const isStore = page.type === 'loja';
+  const sortedOffers = [...page.offers].sort((a, b) => calcDiscount(b) - calcDiscount(a));
+  const pageMaxOff = Math.max(0, ...sortedOffers.map(calcDiscount));
+  const lowestPrice = Math.min(...sortedOffers.map((o) => Number(o.promoPrice)));
+  const canonicalUrl = `${siteUrl}${page.path}`;
+
+  const pageTitle = isStore
+    ? `Ofertas na ${page.name} (${sortedOffers.length} promoções) — ${brandName}`
+    : `Jogos de ${page.name} em promoção (${sortedOffers.length} ofertas) — ${brandName}`;
+
+  const pageHeading = isStore
+    ? `Ofertas ativas na ${page.name}`
+    : `Jogos de ${page.name} em promoção para PC`;
+
+  const pageDescription = isStore
+    ? `Confira ${sortedOffers.length} ofertas ativas na ${page.name} para PC a partir de ${formatBRL(lowestPrice)} e descontos de até ${pageMaxOff}% OFF. Atualizado em ${today.ddmm}.`
+    : `Confira ${sortedOffers.length} jogos de ${page.name} para PC em promoção na Nuuvem e Instant Gaming a partir de ${formatBRL(lowestPrice)} e até ${pageMaxOff}% OFF. Atualizado em ${today.ddmm}.`;
+
+  const pageJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: brandName, item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: page.name, item: canonicalUrl },
+        ],
+      },
+      buildItemListJsonLd(`${pageHeading} — ${brandName}`, sortedOffers),
+    ],
+  };
+
+  const cardsHtml = sortedOffers
+    .map((o) => {
+      const disc = calcDiscount(o);
+      const outUrl = safeUrl(o.url, data.brand);
+      const hasOrig = Number(o.originalPrice) > Number(o.promoPrice);
+      const priceLabel = `${o.approxPrice ? '~' : ''}${formatBRL(o.promoPrice)}`;
+      const checkedLabel = o.checkedAt
+        ? `Conferido em ${o.checkedAt.slice(8, 10)}/${o.checkedAt.slice(5, 7)}`
+        : '';
+
+      return `
+      <article class="bg-[#111827] border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col hover:border-violet-500/40 transition">
+        <div class="relative aspect-[616/353] bg-slate-900 overflow-hidden">
+          ${
+            o.image
+              ? `<img src="${escapeHtml(o.image)}" alt="${escapeHtml(o.title)}" loading="lazy" decoding="async" width="616" height="353" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full flex items-center justify-center text-slate-600 text-xs">Sem capa</div>`
+          }
+          ${
+            disc > 0
+              ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs shadow">-${disc}% OFF</span>`
+              : ''
+          }
+          <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-slate-700/80 text-slate-200 font-semibold text-[11px]">${escapeHtml(o.store)}</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white leading-snug line-clamp-2">${escapeHtml(o.title)}</h2>
+            ${o.description ? `<p class="text-xs text-slate-400 mt-1.5 line-clamp-2">${escapeHtml(o.description)}</p>` : ''}
+          </div>
+          <div class="mt-auto pt-2 border-t border-slate-800/80">
+            <div class="flex items-baseline justify-between gap-2 mb-3">
+              <div>
+                ${hasOrig ? `<span class="block text-xs text-slate-500 line-through">${formatBRL(o.originalPrice)}</span>` : ''}
+                <span class="text-xl font-extrabold text-emerald-400">${escapeHtml(priceLabel)}</span>
+                ${o.eurRef ? `<span class="block text-[11px] text-slate-400">ref. ${escapeHtml(o.eurRef)} (varia conforme câmbio)</span>` : ''}
+              </div>
+              ${checkedLabel ? `<span class="text-[11px] text-slate-500">${escapeHtml(checkedLabel)}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="${escapeHtml(outUrl)}" target="_blank" rel="sponsored noopener noreferrer"
+                 data-offer-id="${escapeHtml(o.id)}" data-store="${escapeHtml(o.store)}" data-price="${Number(o.promoPrice).toFixed(2)}" data-discount="${disc}"
+                 class="offer-out-link flex-1 text-center py-2.5 px-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm transition">
+                Ver na ${escapeHtml(o.store)}
+              </a>
+              <a href="/#oferta-${escapeHtml(o.id)}" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition" title="Ver na vitrine principal">
+                Detalhes
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>`;
+    })
+    .join('\n');
+
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-P6BCB9P9');</script>
+  <!-- End Google Tag Manager -->
+
+  <title>${escapeHtml(pageTitle)}</title>
+  <meta name="description" content="${escapeHtml(pageDescription)}" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3aed'/%3E%3Cpath d='M21 24h22a9 9 0 0 1 8.8 10.8l-1.6 8a5.5 5.5 0 0 1-9.3 2.8L37 42H27l-3.9 3.6a5.5 5.5 0 0 1-9.3-2.8l-1.6-8A9 9 0 0 1 21 24Z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="${escapeHtml(brandName)}" />
+  <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+  <meta property="og:description" content="${escapeHtml(pageDescription)}" />
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+  <meta property="og:image" content="${escapeHtml(siteUrl)}/og-cover.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(pageDescription)}" />
+  <meta name="twitter:image" content="${escapeHtml(siteUrl)}/og-cover.jpg" />
+
+  <script type="application/ld+json">${safeJsonForScript(pageJsonLd)}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #090d16; color: #f1f5f9; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6BCB9P9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="sticky top-0 z-30 bg-[#090d16]/90 backdrop-blur border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 text-white font-extrabold text-base tracking-tight">
+        <span class="w-8 h-8 rounded-xl bg-violet-600 inline-flex items-center justify-center text-sm">🎮</span>
+        <span>${escapeHtml(brandName)}</span>
+      </a>
+      <a href="/" class="text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 transition">
+        ← Ver todas as ${activeCount} ofertas
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+    <nav aria-label="Navegação" class="text-xs text-slate-400 mb-4 flex items-center gap-2">
+      <a href="/" class="hover:text-white transition">Início</a>
+      <span>/</span>
+      <span>${isStore ? 'Lojas' : 'Categorias'}</span>
+      <span>/</span>
+      <span class="text-slate-200 font-medium">${escapeHtml(page.name)}</span>
+    </nav>
+
+    <section class="mb-8 bg-[#0f1629] border border-slate-800/80 rounded-2xl p-6">
+      <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300 bg-violet-500/15 border border-violet-500/30 px-3 py-1 rounded-full mb-3">
+        ${escapeHtml(data.brand.badge)}
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${escapeHtml(pageHeading)}</h1>
+      <p class="text-sm text-slate-300 mt-2 max-w-3xl">${escapeHtml(pageDescription)}</p>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      ${cardsHtml}
+    </section>
+  </main>
+
+  <footer class="bg-[#0c111d] border-t border-slate-800/80 py-7 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-bold text-white">${escapeHtml(brandName)}</p>
+      <p class="text-xs text-slate-400 leading-relaxed mt-1 max-w-3xl">
+        Transparência (links de afiliado): esta vitrine participa de programas de afiliados (Nuuvem, Instant Gaming e lojas parceiras). Ao comprar pelos nossos links, podemos receber uma comissão sem nenhum custo extra para você. Preços e estoques podem variar conforme a loja e o câmbio.
+      </p>
+    </div>
+    ${buildFooterNavHtml()}
+  </footer>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    document.addEventListener('click', function (ev) {
+      const link = ev.target.closest('a.offer-out-link');
+      if (!link) return;
+      window.dataLayer.push({
+        event: 'offer_click',
+        offer_id: link.dataset.offerId || '',
+        store: link.dataset.store || '',
+        price: Number(link.dataset.price || 0),
+        discount: Number(link.dataset.discount || 0),
+        page_type: '${page.type}',
+        page_slug: '${page.slug}'
+      });
+    });
+  </script>
+</body>
+</html>`;
+}
+
+const homeJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -301,117 +633,94 @@ const jsonLdGraph = {
       description: data.brand.subtitle || '',
       inLanguage: 'pt-BR',
     },
-    {
-      '@type': 'ItemList',
-      name: `Promoções de jogos de PC — ${brandName}`,
-      numberOfItems: activeCount,
-      itemListElement: activeOffers.map((o, index) => {
-        const product = {
-          '@type': 'Product',
-          name: o.title,
-          category: `Video Games > ${o.category || 'Outro'}`,
-          offers: {
-            '@type': 'Offer',
-            priceCurrency: 'BRL',
-            price: Number(o.promoPrice).toFixed(2),
-            availability: 'https://schema.org/InStock',
-            url: `${siteUrl}/#oferta-${o.id}`,
-            seller: {
-              '@type': 'Organization',
-              name: o.store,
-            },
-          },
-        };
-        if (o.description) product.description = o.description;
-        if (o.image && /^https?:\/\//i.test(o.image)) product.image = o.image;
-        return {
-          '@type': 'ListItem',
-          position: index + 1,
-          item: product,
-        };
-      }),
-    },
+    buildItemListJsonLd(`Promoções de jogos de PC — ${brandName}`, activeOffers),
   ],
 };
 
-// ---------------------------------------------------------------------------
-// 6. Monta o HTML final preservando os marcadores e atualizando SEO dinâmico
-// ---------------------------------------------------------------------------
 let html = templateHtml;
 
-// 6a. Injeta INITIAL_DATA entre os marcadores (usando função para evitar interpretação de $&)
 const serializedData = safeJsonForScript(data);
 html = html.replace(DATA_MARKER_REGEX, (_, prefix, suffix) => `${prefix}${serializedData}${suffix}`);
 
-// 6b. Atualiza <title> com a contagem dinâmica de ofertas ativas
 const dynamicTitle = `${brandName} — ${activeCount} ofertas ativas de jogos de PC`;
-html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtmlAttr(dynamicTitle)}</title>`);
+html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(dynamicTitle)}</title>`);
 
-// 6c. Atualiza og:title e twitter:title com o maior desconto real
 const socialTitle = `${brandName} — ${activeCount} ofertas de jogos de PC até ${maxDiscount}% OFF`;
 html = html.replace(
   /(<meta\s+property="og:title"\s+content=")[^"]*(")/i,
-  (_, p1, p2) => `${p1}${escapeHtmlAttr(socialTitle)}${p2}`
+  (_, p1, p2) => `${p1}${escapeHtml(socialTitle)}${p2}`
 );
 html = html.replace(
   /(<meta\s+name="twitter:title"\s+content=")[^"]*(")/i,
-  (_, p1, p2) => `${p1}${escapeHtmlAttr(socialTitle)}${p2}`
+  (_, p1, p2) => `${p1}${escapeHtml(socialTitle)}${p2}`
 );
 
-// 6d. Atualiza meta description, og:description e twitter:description com a contagem e desconto reais
 const dynamicDesc = `Compare promoções verificadas de jogos e keys digitais para PC na Nuuvem e Instant Gaming. ${activeCount} ofertas ativas com ativação Steam e descontos de até ${maxDiscount}% OFF.`;
 html = html.replace(
   /(<meta\s+name="description"\s+content=")[^"]*(")/i,
-  (_, p1, p2) => `${p1}${escapeHtmlAttr(dynamicDesc)}${p2}`
+  (_, p1, p2) => `${p1}${escapeHtml(dynamicDesc)}${p2}`
 );
 html = html.replace(
   /(<meta\s+property="og:description"\s+content=")[^"]*(")/i,
-  (_, p1, p2) => `${p1}${escapeHtmlAttr(dynamicDesc)}${p2}`
+  (_, p1, p2) => `${p1}${escapeHtml(dynamicDesc)}${p2}`
 );
 html = html.replace(
   /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/i,
-  (_, p1, p2) => `${p1}${escapeHtmlAttr(dynamicDesc)}${p2}`
+  (_, p1, p2) => `${p1}${escapeHtml(dynamicDesc)}${p2}`
 );
 
-// 6e. Atualiza JSON-LD estático
 const JSONLD_REGEX = /(<script\s+id="seoJsonLd"\s+type="application\/ld\+json">)[\s\S]*?(<\/script>)/i;
 if (JSONLD_REGEX.test(html)) {
-  const serializedJsonLd = safeJsonForScript(jsonLdGraph);
+  const serializedJsonLd = safeJsonForScript(homeJsonLd);
   html = html.replace(JSONLD_REGEX, (_, p1, p2) => `${p1}${serializedJsonLd}${p2}`);
 } else {
   warnings.push('Bloco <script id="seoJsonLd"> não encontrado no template; JSON-LD não foi atualizado.');
 }
 
-// ---------------------------------------------------------------------------
-// 7. Gera a pasta dist/ pronta para publicar
-// ---------------------------------------------------------------------------
+const footerNavHtml = buildFooterNavHtml();
+if (footerNavHtml && /<\/footer>/i.test(html)) {
+  html = html.replace(/<\/footer>/i, () => `${footerNavHtml}\n  </footer>`);
+}
+
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
 fs.mkdirSync(DIST_DIR, { recursive: true });
 
-// dist/index.html
 fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
 
-// dist/og-cover.jpg (se existir em public/)
 const ogSrc = path.join(PUBLIC_DIR, 'og-cover.jpg');
 if (fs.existsSync(ogSrc)) {
   fs.copyFileSync(ogSrc, path.join(DIST_DIR, 'og-cover.jpg'));
 } else {
-  warnings.push('public/og-cover.jpg não encontrado.');
+  warnings.push('og-cover.jpg não encontrado.');
 }
 
-// dist/robots.txt
+const allSubpages = [...categoryPages, ...storePages];
+for (const page of allSubpages) {
+  const dir = path.join(DIST_DIR, page.type, page.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), renderCollectionPage(page), 'utf8');
+}
+
 const robotsContent = `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
 fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsContent, 'utf8');
 
-// dist/sitemap.xml com lastmod do dia (horário de Brasília)
+const sitemapUrls = [
+  { loc: `${siteUrl}/`, priority: '1.0' },
+  ...allSubpages.map((p) => ({ loc: `${siteUrl}${p.path}`, priority: '0.8' })),
+];
+
 const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${siteUrl}/</loc>
+${sitemapUrls
+  .map(
+    (u) => `  <url>
+    <loc>${u.loc}</loc>
     <lastmod>${today.isoDate}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapContent, 'utf8');
@@ -425,4 +734,6 @@ console.log('\n🎉 Build concluído com sucesso!');
 console.log(`  • Data (Brasília): ${today.ddmm} (${today.isoDate})`);
 console.log(`  • Badge:           ${data.brand.badge}`);
 console.log(`  • Ofertas ativas:  ${activeCount} de ${data.offers.length} (até ${maxDiscount}% OFF)`);
-console.log(`  • Saída gerada:    dist/index.html, dist/sitemap.xml, dist/robots.txt, dist/og-cover.jpg`);
+console.log(`  • Categorias (≥3): ${categoryPages.map((p) => `${p.name} (${p.offers.length})`).join(', ') || 'nenhuma'}`);
+console.log(`  • Lojas (≥3):      ${storePages.map((p) => `${p.name} (${p.offers.length})`).join(', ') || 'nenhuma'}`);
+console.log(`  • Sitemap URLs:    ${sitemapUrls.length} página(s)`);
