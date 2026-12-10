@@ -21,8 +21,12 @@ const __dirname = path.dirname(__filename);
 
 // Caminhos principais
 const OFERTAS_PATH = path.join(__dirname, 'ofertas.json');
-const TEMPLATE_PATH = path.join(__dirname, 'src', 'template.html');
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const TEMPLATE_PATH = fs.existsSync(path.join(__dirname, 'src', 'template.html'))
+  ? path.join(__dirname, 'src', 'template.html')
+  : path.join(__dirname, 'template.html');
+const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public', 'og-cover.jpg'))
+  ? path.join(__dirname, 'public')
+  : __dirname;
 const DIST_DIR = path.join(__dirname, 'dist');
 
 // ---------------------------------------------------------------------------
