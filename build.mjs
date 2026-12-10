@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * build.mjs — Gerador estático do Mercadão do Vini (Node.js puro, ZERO dependências)
+ * build.mjs — Gerador estático completo do Mercadão do Vini (Node.js puro)
  *
- * Objetivo 1 + Objetivo 2a:
+ * Funcionalidades completas (Objetivo 1 + Objetivo 2a..2f):
  * 1. Valida ofertas.json (IDs duplicados, URLs, preços, datas) — bloqueia build se houver erro.
  * 2. Desativa ofertas com expiresAt vencido (horário de Brasília) e avisa checkedAt > 3 dias.
- * 3. Atualiza badge, <title>, meta descriptions e JSON-LD da Home preservando EMBEDDED_INITIAL_DATA.
- * 4. Gera páginas estáticas por categoria (/categoria/<slug>/) e por loja (/loja/<slug>/)
- *    para grupos com no mínimo 3 ofertas ativas, cada uma com título, descrição, canonical e JSON-LD próprios.
- * 5. Injeta links das categorias e lojas no rodapé da Home e adiciona todas as URLs no sitemap.xml.
+ * 3. Mantém histórico de preços (historico-precos.json) e marca "Menor preço registrado".
+ * 4. Atualiza badge, <title>, meta descriptions e JSON-LD da Home preservando EMBEDDED_INITIAL_DATA.
+ * 5. Gera páginas estáticas por categoria (/categoria/<slug>/) e por loja (/loja/<slug>/)
+ *    para grupos com >= 3 ofertas ativas, usando CSS compilado (/styles.css), safeUrl(),
+ *    rel="sponsored noopener noreferrer", evento GTM offer_click e links no rodapé + sitemap.xml.
  */
 
 import fs from 'node:fs';
@@ -18,14 +19,14 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Caminhos principais (funciona tanto com src/public quanto com arquivos na raiz)
 const OFERTAS_PATH = path.join(__dirname, 'ofertas.json');
-const TEMPLATE_PATH = fs.existsSync(path.join(__dirname, 'src', 'template.html'))
-  ? path.join(__dirname, 'src', 'template.html')
-  : path.join(__dirname, 'template.html');
-const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public', 'og-cover.jpg'))
-  ? path.join(__dirname, 'public')
-  : __dirname;
+const HISTORICO_PATH = path.join(__dirname, 'historico-precos.json');
+const TEMPLATE_PATH = fs.existsSync(path.join(__dirname, 'template.html'))
+  ? path.join(__dirname, 'template.html')
+  : path.join(__dirname, 'src', 'template.html');
+const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'og-cover.jpg'))
+  ? __dirname
+  : path.join(__dirname, 'public');
 const DIST_DIR = path.join(__dirname, 'dist');
 const MIN_OFFERS_FOR_PAGE = 3;
 
@@ -66,6 +67,23 @@ function daysBetweenIsoDates(olderIso, newerIso) {
   const newerMs = Date.parse(`${newerIso}T00:00:00Z`);
   if (Number.isNaN(olderMs) || Number.isNaN(newerMs)) return null;
   return Math.floor((newerMs - olderMs) / 86400000);
+}
+
+function formatCheckedRelative(checkedAt, now = new Date()) {
+  const raw = String(checkedAt || '').trim();
+  if (!raw) return '';
+  let ts = NaN;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+    ts = Date.parse(`${raw}T07:00:00-03:00`);
+  } else {
+    ts = Date.parse(raw);
+  }
+  if (Number.isNaN(ts)) return '';
+  const diffHours = Math.max(1, Math.floor((now.getTime() - ts) / 3600000));
+  if (diffHours < 24) return `Atualizado há ${diffHours} ${diffHours === 1 ? 'hora' : 'horas'}`;
+  const diffDays = Math.floor(diffHours / 24);
+  if (diffDays === 1) return 'Atualizado há 1 dia';
+  return `Atualizado há ${diffDays} dias`;
 }
 
 function slugify(str) {
@@ -243,7 +261,7 @@ if (Array.isArray(data?.offers)) {
       }
     }
 
-    if (offer.checkedAt && !/^\d{4}-\d{2}-\d{2}$/.test(String(offer.checkedAt).trim())) {
+    if (offer.checkedAt && !/^\d{4}-\d{2}-\d{2}/.test(String(offer.checkedAt).trim())) {
       errors.push(`${label}: "checkedAt" inválido "${offer.checkedAt}". Use YYYY-MM-DD (ex.: 2026-12-10).`);
     }
   });
@@ -258,10 +276,25 @@ if (errors.length > 0) {
 
 console.log(`✅ Validação OK: ${data.offers.length} ofertas conferidas sem erros.`);
 
+// ---------------------------------------------------------------------------
+// 3. Desativa vencidas, checa checkedAt > 3 dias e atualiza histórico de preços
+// ---------------------------------------------------------------------------
 const now = new Date();
 const today = getBrasiliaDateParts(now);
 const expiredNow = [];
 const staleChecked = [];
+
+let priceHistory = {};
+if (fs.existsSync(HISTORICO_PATH)) {
+  try {
+    priceHistory = JSON.parse(fs.readFileSync(HISTORICO_PATH, 'utf8'));
+  } catch {
+    warnings.push('historico-precos.json estava inválido e foi recriado.');
+    priceHistory = {};
+  }
+}
+
+let lowestCount = 0;
 
 for (const offer of data.offers) {
   if (offer.active && offer.expiresAt) {
@@ -273,16 +306,50 @@ for (const offer of data.offers) {
     }
   }
 
+  // Atualiza histórico de preços (Objetivo 2c)
+  const promo = Number(offer.promoPrice);
+  if (promo > 0) {
+    const rec = priceHistory[offer.id] || {
+      lowestPrice: promo,
+      lowestAt: offer.checkedAt || today.isoDate,
+      history: [],
+    };
+    const lastEntry = rec.history[rec.history.length - 1];
+    if (!lastEntry || Number(lastEntry.price) !== promo) {
+      rec.history.push({ price: promo, date: today.isoDate });
+    }
+    if (promo < Number(rec.lowestPrice)) {
+      rec.lowestPrice = promo;
+      rec.lowestAt = today.isoDate;
+    }
+    priceHistory[offer.id] = rec;
+
+    offer.lowestPrice = Number(rec.lowestPrice);
+    offer.lowestAt = rec.lowestAt;
+    offer.isLowestPrice = Boolean(offer.active) && promo <= Number(rec.lowestPrice);
+    if (offer.isLowestPrice) lowestCount++;
+  } else {
+    offer.isLowestPrice = false;
+  }
+
   if (offer.active) {
     if (!offer.checkedAt) {
       staleChecked.push(`${offer.title} [${offer.id}] (sem data em checkedAt)`);
     } else {
-      const ageDays = daysBetweenIsoDates(offer.checkedAt, today.isoDate);
+      const checkedIso = String(offer.checkedAt).slice(0, 10);
+      const ageDays = daysBetweenIsoDates(checkedIso, today.isoDate);
       if (ageDays !== null && ageDays > 3) {
-        staleChecked.push(`${offer.title} [${offer.id}] (conferido há ${ageDays} dias — ${offer.checkedAt})`);
+        staleChecked.push(`${offer.title} [${offer.id}] (conferido há ${ageDays} dias — ${checkedIso})`);
       }
     }
   }
+}
+
+// Persiste histórico atualizado quando o ambiente permite escrita
+try {
+  fs.writeFileSync(HISTORICO_PATH, JSON.stringify(priceHistory, null, 2), 'utf8');
+} catch {
+  // Em ambientes somente leitura, segue normalmente em memória
 }
 
 if (expiredNow.length > 0) {
@@ -296,6 +363,9 @@ if (staleChecked.length > 0) {
   console.warn('   (O build continua normalmente — revise esses preços quando puder.)');
 }
 
+// ---------------------------------------------------------------------------
+// 4. Métricas dinâmicas e agrupamento por categoria e loja (mínimo 3 ofertas)
+// ---------------------------------------------------------------------------
 const activeOffers = data.offers.filter((o) => Boolean(o.active));
 const activeCount = activeOffers.length;
 const maxDiscount = Math.max(0, ...activeOffers.map(calcDiscount)) || 90;
@@ -463,9 +533,7 @@ function renderCollectionPage(page) {
       const outUrl = safeUrl(o.url, data.brand);
       const hasOrig = Number(o.originalPrice) > Number(o.promoPrice);
       const priceLabel = `${o.approxPrice ? '~' : ''}${formatBRL(o.promoPrice)}`;
-      const checkedLabel = o.checkedAt
-        ? `Conferido em ${o.checkedAt.slice(8, 10)}/${o.checkedAt.slice(5, 7)}`
-        : '';
+      const checkedLabel = formatCheckedRelative(o.checkedAt, now);
 
       return `
       <article class="bg-[#111827] border border-slate-800/90 rounded-2xl overflow-hidden flex flex-col hover:border-violet-500/40 transition">
@@ -493,8 +561,9 @@ function renderCollectionPage(page) {
                 ${hasOrig ? `<span class="block text-xs text-slate-500 line-through">${formatBRL(o.originalPrice)}</span>` : ''}
                 <span class="text-xl font-extrabold text-emerald-400">${escapeHtml(priceLabel)}</span>
                 ${o.eurRef ? `<span class="block text-[11px] text-slate-400">ref. ${escapeHtml(o.eurRef)} (varia conforme câmbio)</span>` : ''}
+                ${o.isLowestPrice ? `<span class="block text-[11px] font-semibold text-amber-300 mt-0.5">🏆 Menor preço registrado</span>` : ''}
               </div>
-              ${checkedLabel ? `<span class="text-[11px] text-slate-500">${escapeHtml(checkedLabel)}</span>` : ''}
+              ${checkedLabel ? `<span class="text-[11px] text-slate-500 text-right">${escapeHtml(checkedLabel)}</span>` : ''}
             </div>
             <div class="flex items-center gap-2">
               <a href="${escapeHtml(outUrl)}" target="_blank" rel="sponsored noopener noreferrer"
@@ -551,10 +620,7 @@ function renderCollectionPage(page) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <style>
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #090d16; color: #f1f5f9; }
-  </style>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body class="min-h-screen flex flex-col">
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6BCB9P9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -734,6 +800,7 @@ console.log('\n🎉 Build concluído com sucesso!');
 console.log(`  • Data (Brasília): ${today.ddmm} (${today.isoDate})`);
 console.log(`  • Badge:           ${data.brand.badge}`);
 console.log(`  • Ofertas ativas:  ${activeCount} de ${data.offers.length} (até ${maxDiscount}% OFF)`);
+console.log(`  • Menor preço reg: ${lowestCount} oferta(s)`);
 console.log(`  • Categorias (≥3): ${categoryPages.map((p) => `${p.name} (${p.offers.length})`).join(', ') || 'nenhuma'}`);
 console.log(`  • Lojas (≥3):      ${storePages.map((p) => `${p.name} (${p.offers.length})`).join(', ') || 'nenhuma'}`);
 console.log(`  • Sitemap URLs:    ${sitemapUrls.length} página(s)`);

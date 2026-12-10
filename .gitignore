@@ -1,7 +1,5 @@
-# Pasta gerada automaticamente pelo build
 dist/
-
-# Arquivos temporários do sistema
+node_modules/
 .DS_Store
 Thumbs.db
 *.log

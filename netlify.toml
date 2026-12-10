@@ -1,5 +1,5 @@
 [build]
-  command = "node build.mjs"
+  command = "npm run build"
   publish = "dist"
 
 [build.environment]

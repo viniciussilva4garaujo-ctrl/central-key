@@ -1,11 +1,14 @@
 {
   "name": "mercadao-do-vini",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Build automático do site estático Mercadão do Vini (Node.js puro, sem dependências)",
+  "description": "Build automático do Mercadão do Vini com páginas SEO, histórico de preços e Tailwind CSS compilado",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs && npx tailwindcss -i ./styles.css -o ./dist/styles.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   },
   "engines": {
     "node": ">=18.0.0"
