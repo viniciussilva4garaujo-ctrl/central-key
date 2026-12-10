@@ -1,0 +1,23 @@
+name: Deploy diário às 07h (Brasília)
+
+on:
+  schedule:
+    # 10:00 UTC = 07:00 no horário de Brasília (UTC-3)
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  disparar-netlify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar se o Build Hook está configurado
+        run: |
+          if [ -z "${{ secrets.NETLIFY_BUILD_HOOK }}" ]; then
+            echo "::error::Segredo NETLIFY_BUILD_HOOK não configurado em Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Solicitar novo deploy no Netlify via Build Hook
+        run: |
+          curl -fsSL -X POST -d '{}' "${{ secrets.NETLIFY_BUILD_HOOK }}"
+          echo "Deploy diário disparado com sucesso no Netlify!"
