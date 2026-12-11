@@ -1,8 +1,8 @@
 {
-  "name": "mercadao-do-vini",
+  "name": "central-key",
   "version": "2.0.0",
   "private": true,
-  "description": "Build automático do Mercadão do Vini com páginas SEO, histórico de preços e Tailwind CSS compilado",
+  "description": "Build automático da Central Key com páginas SEO, histórico de preços e Tailwind CSS compilado",
   "type": "module",
   "scripts": {
     "build": "node build.mjs && npx tailwindcss -i ./styles.css -o ./dist/styles.css --minify"

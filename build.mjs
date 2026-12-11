@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build.mjs — Gerador estático completo do Mercadão do Vini (Node.js puro)
+ * build.mjs — Gerador estático completo da Central Key (Node.js puro)
  *
  * Funcionalidades completas (Objetivo 1 + Objetivo 2a..2f):
  * 1. Valida ofertas.json (IDs duplicados, URLs, preços, datas) — bloqueia build se houver erro.
@@ -159,7 +159,7 @@ function safeUrl(rawUrl, brand) {
   }
 }
 
-console.log('🚀 Iniciando build do Mercadão do Vini...\n');
+console.log('🚀 Iniciando build da Central Key...\n');
 
 if (!fs.existsSync(OFERTAS_PATH)) {
   console.error('❌ Erro: arquivo ofertas.json não encontrado na raiz do projeto.');
@@ -378,7 +378,7 @@ if (/\d{2}\/\d{2}/.test(currentBadge)) {
 }
 
 const siteUrl = String(data.brand.siteUrl || 'https://mercadodovini.netlify.app').replace(/\/+$/, '');
-const brandName = String(data.brand.name || 'Mercadão do Vini').trim();
+const brandName = String(data.brand.name || 'Central Key').trim();
 
 const categoryMap = new Map();
 const storeMap = new Map();
