@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mercadodovini.netlify.app/sitemap.xml
+Sitemap: https://centralkey.pages.dev/sitemap.xml

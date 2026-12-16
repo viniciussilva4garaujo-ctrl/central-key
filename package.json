@@ -5,7 +5,7 @@
   "description": "Build automático da Central Key com páginas SEO, histórico de preços e Tailwind CSS compilado",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs && npx tailwindcss -i ./styles.css -o ./dist/styles.css --minify"
+    "build": "TZ=America/Sao_Paulo node build.mjs && npx tailwindcss -i ./styles.css -o ./dist/styles.css --minify"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"

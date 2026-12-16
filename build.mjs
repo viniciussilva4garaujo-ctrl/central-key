@@ -377,7 +377,7 @@ if (/\d{2}\/\d{2}/.test(currentBadge)) {
   data.brand.badge = `${currentBadge} • ${today.ddmm}`;
 }
 
-const siteUrl = String(data.brand.siteUrl || 'https://mercadodovini.netlify.app').replace(/\/+$/, '');
+const siteUrl = String(data.brand.siteUrl || 'https://centralkey.pages.dev').replace(/\/+$/, '');
 const brandName = String(data.brand.name || 'Central Key').trim();
 
 const categoryMap = new Map();
