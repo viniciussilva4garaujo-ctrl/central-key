@@ -2880,8 +2880,19 @@
         const igStr = (state && state.brand && state.brand.instantGamingParams || "").trim().replace(/^\?/, "");
         let targetParams = "";
 
-        if (nuuvemStr && /(^|\.)nuuvem\.com$/i.test(host)) {
-          targetParams = nuuvemStr;
+        const rakutenId = (state && state.brand && state.brand.rakutenId || "").trim();
+        const rakutenMid = (state && state.brand && state.brand.rakutenNuuvemMid || "46796").trim();
+        if (/(^|\.)nuuvem\.com$/i.test(host)) {
+          if (nuuvemStr) {
+            const extra = new URLSearchParams(nuuvemStr);
+            extra.forEach((val, key) => {
+              if (!parsed.searchParams.has(key)) parsed.searchParams.set(key, val);
+            });
+          }
+          if (rakutenId && !/(^|\.)linksynergy\.com$/i.test(host)) {
+            return `https://click.linksynergy.com/deeplink?id=${encodeURIComponent(rakutenId)}&mid=${encodeURIComponent(rakutenMid)}&murl=${encodeURIComponent(parsed.toString())}`;
+          }
+          return parsed.toString();
         } else if (igStr && /(^|\.)instant-gaming\.com$/i.test(host)) {
           targetParams = igStr;
         } else if (state && state.brand && Array.isArray(state.brand.customStores)) {

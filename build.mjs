@@ -142,6 +142,12 @@ function safeUrl(rawUrl, brand) {
     };
 
     if (host.includes('nuuvem.com')) {
+      const rakutenId = String(brand.rakutenId || '').trim();
+      const rakutenMid = String(brand.rakutenNuuvemMid || '46796').trim();
+      if (rakutenId && !host.includes('linksynergy.com')) {
+        applyParams(brand.nuuvemParams);
+        return `https://click.linksynergy.com/deeplink?id=${encodeURIComponent(rakutenId)}&mid=${encodeURIComponent(rakutenMid)}&murl=${encodeURIComponent(u.toString())}`;
+      }
       applyParams(brand.nuuvemParams);
     } else if (host.includes('instant-gaming.com')) {
       applyParams(brand.instantGamingParams);

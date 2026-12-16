@@ -4,14 +4,16 @@
     "badge": "Promoções de hoje • 09/12",
     "headline": "As melhores promoções de jogos e keys digitais em um só lugar",
     "subtitle": "Curadoria diária de descontos na Nuuvem, Instant Gaming e Steam. Chaves oficiais verificadas com descontos de até 95% OFF.",
-    "nuuvemParams": "utm_source=afiliadosbf26&utm_content=uy6dg3n",
+    "nuuvemParams": "",
     "instantGamingParams": "igr=Mobgamer",
     "theme": "violet",
     "siteUrl": "https://centralkey.pages.dev",
     "channelUrl": "",
     "channelPlatform": "Telegram",
     "channelLabel": "Entrar no Canal de Ofertas",
-    "customStores": []
+    "customStores": [],
+    "rakutenId": "YgqQYGSf3HM",
+    "rakutenNuuvemMid": "46796"
   },
   "offers": [
     {
