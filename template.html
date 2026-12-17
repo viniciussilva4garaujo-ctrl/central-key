@@ -4,6 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Google Consent Mode v2 (padrão negado antes do GTM) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    try {
+      if (localStorage.getItem('ck_cookie_consent_v1') === 'granted') {
+        gtag('consent', 'update', {
+          analytics_storage: 'granted',
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted'
+        });
+      }
+    } catch (e) {}
+  </script>
+
   <!-- Google Tag Manager (snippet oficial clássico) -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -17,7 +39,7 @@
   <meta name="description" content="Compare promoções verificadas de jogos e keys digitais para PC na Nuuvem e Instant Gaming. 68 ofertas ativas com ativação Steam e descontos de até 95% OFF." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#090d16" />
-  <link rel="canonical" href="https://centralkey.pages.dev/" />
+  <link rel="canonical" href="https://centralkey.jsvpromo.workers.dev/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3aed'/%3E%3Cpath d='M21 24h22a9 9 0 0 1 8.8 10.8l-1.6 8a5.5 5.5 0 0 1-9.3 2.8L37 42H27l-3.9 3.6a5.5 5.5 0 0 1-9.3-2.8l-1.6-8A9 9 0 0 1 21 24Z' fill='%23fff'/%3E%3Crect x='21' y='30' width='2.8' height='7' rx='1' fill='%23090d16'/%3E%3Crect x='18.9' y='32.1' width='7' height='2.8' rx='1' fill='%23090d16'/%3E%3Ccircle cx='42.5' cy='31.5' r='2' fill='%2310b981'/%3E%3Ccircle cx='46' cy='35' r='2' fill='%237c3aed'/%3E%3C/svg%3E" />
 
   <!-- Open Graph (WhatsApp, Telegram, Facebook, Discord) -->
@@ -26,8 +48,8 @@
   <meta property="og:site_name" content="Central Key" />
   <meta property="og:title" content="Central Key — Ofertas de Jogos de PC até 95% OFF" />
   <meta property="og:description" content="Compare promoções verificadas de jogos e keys digitais para PC na Nuuvem e Instant Gaming. 68 ofertas ativas com ativação Steam e descontos de até 95% OFF." />
-  <meta property="og:url" content="https://centralkey.pages.dev/" />
-  <meta property="og:image" content="https://centralkey.pages.dev/og-cover.jpg" />
+  <meta property="og:url" content="https://centralkey.jsvpromo.workers.dev/" />
+  <meta property="og:image" content="https://centralkey.jsvpromo.workers.dev/og-cover.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -36,10 +58,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Central Key — Ofertas de Jogos de PC até 95% OFF" />
   <meta name="twitter:description" content="Compare promoções verificadas de jogos e keys digitais para PC na Nuuvem e Instant Gaming. 68 ofertas ativas com ativação Steam e descontos de até 95% OFF." />
-  <meta name="twitter:image" content="https://centralkey.pages.dev/og-cover.jpg" />
+  <meta name="twitter:image" content="https://centralkey.jsvpromo.workers.dev/og-cover.jpg" />
 
   <!-- Dados estruturados (JSON-LD) das ofertas ativas -->
-  <script id="seoJsonLd" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Central Key","url":"https://centralkey.pages.dev/","description":"Curadoria diária de descontos na Nuuvem, Instant Gaming e Steam. Chaves oficiais verificadas com descontos de até 95% OFF.","inLanguage":"pt-BR"},{"@type":"ItemList","name":"Promoções de jogos de PC — Central Key","numberOfItems":68,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Resident Evil 4","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"32.99","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-1","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Remake aclamado de Resident Evil 4 para PC via Steam com 80% OFF na campanha Última Fase The Game Awards da Nuuvem.","image":"https://assets.nuuvem.com/image/upload/v1/products/635951f2bdc65c2b68ecb095/sharing_images/pfkn6qcrmcyhlzoxoqfv.jpg"}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Resident Evil Remake Trilogy","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"125.58","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-2","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Pacote completo com RE2 Deluxe, RE3 + Classic Costume Pack + Resistance e RE4 Gold Edition + Mercenaries (Steam) com 58% OFF na Nuuvem.","image":"https://assets.nuuvem.com/image/upload/t_screenshot_full/v1/products/672a8cae24a46f59cea50b9c/screenshots/tmcgknkaziupnrxwdyq1.jpg"}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"007 First Light","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"118.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-3","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Aventura de espionagem de James Bond da IO Interactive com 60% OFF na campanha Última Fase The Game Awards da Nuuvem (Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3768760/be65391533f072e79699be70ef2d47b7b2ac57ee/header_alt_assets_5.jpg?t=1796125511"}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Clair Obscur: Expedition 33","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"129.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-4","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"RPG por turnos com mecânicas em tempo real em Unreal Engine 5 na campanha Última Fase The Game Awards da Nuuvem (Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1903340/header.jpg"}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Lords of the Fallen","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"34.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-5","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"RPG soulslike sombrio com dois mundos paralelos e modo co-op online com 70% OFF na Nuuvem (Steam).","image":"https://assets.nuuvem.com/image/upload/v1/products/64667c3817cacd001963532a/sharing_images/xwjuanbbz0pyv4gwvkh9.jpg"}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"HITMAN WORLD OF ASSASSINATION","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"64.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-6","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Trilogia moderna do Agente 47 reunida em uma edição definitiva de furtividade e espionagem com 65% OFF na Nuuvem (Steam).","image":"https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/62ed2fdb84da49032e1d3caa/banners/r6edfselnjymgd1nnwvq.jpg"}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Little Nightmares III","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"84.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-7","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Aventura de suspense atmosférico solo ou co-op online pela Espiral com 53% OFF na campanha The Game Awards da Nuuvem (Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1392860/header.jpg"}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"CODE VEIN II","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"149.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-8","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"RPG de ação anime soulslike da Bandai Namco com 50% OFF na campanha Última Fase The Game Awards da Nuuvem (Steam).","image":"https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/68dd46a4156230af42e31e3c/sharing_images/k7pyhgvkyr4trzo1kepn.jpg"}},{"@type":"ListItem","position":9,"item":{"@type":"Product","name":"Lies of P: Overture Bundle","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"199.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-9","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Pacote com o jogo base Lies of P + expansão prequela Overture com 46% OFF na campanha The Game Awards da Nuuvem (Steam).","image":"https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/68487883887399ce44083c5b/sharing_images/v4nqqmrb2m9gsnjxk12a.jpg"}},{"@type":"ListItem","position":10,"item":{"@type":"Product","name":"Crimson Desert Enhanced","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"209.99","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0912-10","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Aventura de ação em mundo aberto no continente de Pywel da Pearl Abyss com 40% OFF na Nuuvem (Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3321460/header.jpg"}},{"@type":"ListItem","position":11,"item":{"@type":"Product","name":"Red Dead Redemption 2 (PC Rockstar)","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"80.38","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0912-1","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Clássico épico de velho oeste da Rockstar Games em mundo aberto com 78% OFF no Top 50 da Instant Gaming (ref. 12,99 € — aprox. em BRL).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"}},{"@type":"ListItem","position":12,"item":{"@type":"Product","name":"RESIDENT EVIL 2 / BIOHAZARD RE:2","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"27.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-2","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Remake aclamado de survival horror em Raccoon City com 83% OFF na Saideira da Black da Nuuvem (chave Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg?t=1779433152"}},{"@type":"ListItem","position":13,"item":{"@type":"Product","name":"Street Fighter 6","category":"Video Games > Luta","offers":{"@type":"Offer","priceCurrency":"BRL","price":"59.99","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-3","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Luta da Capcom com modos World Tour, Fighting Ground e Battle Hub por 66% OFF na Saideira da Black da Nuuvem (Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1364780/header.jpg"}},{"@type":"ListItem","position":14,"item":{"@type":"Product","name":"Monster Hunter Wilds","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"94.99","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-4","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Caçada de nova geração da Capcom com 43% OFF na Saideira da Black da Nuuvem (chave Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2246340/header.jpg?t=1796260696"}},{"@type":"ListItem","position":15,"item":{"@type":"Product","name":"Resident Evil Village","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"33.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-5","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Survival horror em primeira pessoa da Capcom com 79% OFF na Nuuvem (Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/header.jpg"}},{"@type":"ListItem","position":16,"item":{"@type":"Product","name":"Resident Evil 5 - Gold Edition","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"22.25","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-6","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Edição completa com expansões e modo cooperativo com 75% OFF na Saideira da Black da Nuuvem (Steam).","image":"https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/557dbbd969702d0a9cc4bb00/sharing_images/a6ftvslhjda0vrblomcn.jpg"}},{"@type":"ListItem","position":17,"item":{"@type":"Product","name":"Life is Strange: Before the Storm","category":"Video Games > Aventura","offers":{"@type":"Offer","priceCurrency":"BRL","price":"8.99","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-7","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Aventura narrativa premiada com 80% OFF por menos de R$ 10 na Saideira da Black da Nuuvem (chave Steam).","image":"https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/596f6d0defd2f00a3a0004a2/sharing_images/iivqeriuyesjgqzhbun8.jpg"}},{"@type":"ListItem","position":18,"item":{"@type":"Product","name":"DARK SOULS III","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"99.99","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-8","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Clássico soulslike da FromSoftware com 56% OFF na Saideira da Black da Nuuvem (chave Steam).","image":"https://assets.nuuvem.com/image/upload/v1/products/5703b71ed277345658000059/sharing_images/ywyu7gl2rjeect22jljn.jpg"}},{"@type":"ListItem","position":19,"item":{"@type":"Product","name":"DRAGON QUEST III HD-2D Remake","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"124.95","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-9","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Reimaginação HD-2D do clássico JRPG da Square Enix com 50% OFF na Saideira da Black da Nuuvem (Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2701660/header.jpg?t=1796315445"}},{"@type":"ListItem","position":20,"item":{"@type":"Product","name":"FINAL FANTASY XV Episode Ardyn Complete Edition","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"43.77","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-10","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"FFXV Windows Edition + Episode Ardyn e todos os episódios extras com 70% OFF na Nuuvem (Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/637650/header.jpg?t=1775105127"}},{"@type":"ListItem","position":21,"item":{"@type":"Product","name":"Lies of P","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"99.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-11","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Soulslike inspirado em Pinóquio com 60% OFF na Nuuvem (chave Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1627720/header.jpg"}},{"@type":"ListItem","position":22,"item":{"@type":"Product","name":"Death's Door","category":"Video Games > Indie","offers":{"@type":"Offer","priceCurrency":"BRL","price":"11.99","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-12","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Ação e aventura indie premiada da Devolver Digital com 80% OFF na Nuuvem (chave Steam).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/894020/header.jpg?t=1788311627"}},{"@type":"ListItem","position":23,"item":{"@type":"Product","name":"Dragon Ball Sparking! Zero","category":"Video Games > Luta","offers":{"@type":"Offer","priceCurrency":"BRL","price":"119.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-13","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Lutas 3D da série Budokai Tenkaichi com 41% OFF na Nuuvem (chave Steam).","image":"https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/6660c9d986c99e12636d4aed/banners/yc4cdzchrmpwemeemgtp.jpg"}},{"@type":"ListItem","position":24,"item":{"@type":"Product","name":"Horizon Chase 2","category":"Video Games > Corrida","offers":{"@type":"Offer","priceCurrency":"BRL","price":"45.00","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-0712-14","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Corrida arcade brasileira com multiplayer e 60% OFF na Saideira da Black da Nuuvem (ativação Epic Games).","image":"https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/67b5fc0fd8d3256d9bf3fb72/banners/kfrlezo2pb39fpwhi3eh.jpg"}},{"@type":"ListItem","position":25,"item":{"@type":"Product","name":"Dying Light 2 Stay Human Reloaded Edition (PC Steam)","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"58.73","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-1","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Edição Reloaded com jogo base e atualizações com 84% OFF na Instant Gaming (ref. 9,49 €).","image":"https://gaming-cdn.com/images/products/15968/380x218/15968-cover.jpg?v=1748347609"}},{"@type":"ListItem","position":26,"item":{"@type":"Product","name":"V Rising (PC Steam)","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"25.31","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-2","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"RPG de sobrevivência vampírico aclamado na Steam com 88% OFF na Instant Gaming (ref. 4,09 €).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1604030/be49834ab147ad22ba17005fb847c93917d18b97/header.jpg?t=1793181016"}},{"@type":"ListItem","position":27,"item":{"@type":"Product","name":"Alien: Isolation (PC & Mac Steam)","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"24.07","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-3","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Survival horror clássico no universo Alien com 90% OFF na Instant Gaming (ref. 3,89 €).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg"}},{"@type":"ListItem","position":28,"item":{"@type":"Product","name":"Assetto Corsa (PC Steam)","category":"Video Games > Corrida","offers":{"@type":"Offer","priceCurrency":"BRL","price":"21.60","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-4","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Simulador de corrida referência para PC com suporte a mods por 83% OFF na Instant Gaming (ref. 3,49 €).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244210/header.jpg?t=1793288663"}},{"@type":"ListItem","position":29,"item":{"@type":"Product","name":"The Elder Scrolls V: Skyrim Special Edition (PC Steam)","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"56.87","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-5","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Edição remasterizada com expansões do RPG lendário da Bethesda com 77% OFF na Instant Gaming (ref. 9,19 €).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg"}},{"@type":"ListItem","position":30,"item":{"@type":"Product","name":"Human: Fall Flat (PC & Mac Steam)","category":"Video Games > Indie","offers":{"@type":"Offer","priceCurrency":"BRL","price":"6.13","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-6","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Quebra-cabeças cooperativo super divertido com 95% OFF na Instant Gaming (ref. 0,99 €).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/477160/9258286b309480a3ce438c07cb51fadf3ea2f1d1/header_alt_assets_27.jpg?t=1793018738"}},{"@type":"ListItem","position":31,"item":{"@type":"Product","name":"Ultrakill (PC Steam)","category":"Video Games > Indie","offers":{"@type":"Offer","priceCurrency":"BRL","price":"46.35","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-7","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"FPS retrô ultrarrápido com avaliações extremamente positivas na Steam e 65% OFF na Instant Gaming (ref. 7,49 €).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1229490/header.jpg"}},{"@type":"ListItem","position":32,"item":{"@type":"Product","name":"SnowRunner (PC & Mac Steam)","category":"Video Games > Simulação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"62.44","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-8","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Simulador off-road em terrenos extremos com 66% OFF na Instant Gaming (ref. 10,09 €).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg"}},{"@type":"ListItem","position":33,"item":{"@type":"Product","name":"Cozy Marbles (PC Steam — América Latina)","category":"Video Games > Indie","offers":{"@type":"Offer","priceCurrency":"BRL","price":"18.50","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-0712-9","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Jogo relaxante de construção de pistas de bolinhas com 70% OFF na Instant Gaming (ref. 2,99 €).","image":"https://gaming-cdn.com/images/products/23635/616x353/cozy-marbles-pc-steam-cover.jpg?v=1787297147"}},{"@type":"ListItem","position":34,"item":{"@type":"Product","name":"Kingdom Come: Deliverance II - Royal Edition","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"109.99","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-sb-2","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Edição Royal com jogo base, expansões e extras por 72% OFF na Saideira da Black da Nuuvem.","image":"https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/66d9bf2cdf0c64a8b1efa032/banners/x5avdmvhjy0c9fldapby.jpg"}},{"@type":"ListItem","position":35,"item":{"@type":"Product","name":"Monster Hunter Rise + Sunbreak","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"41.44","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-sb-3","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Pacote completo com jogo base + expansão Sunbreak por 84% OFF na Saideira da Black da Nuuvem.","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1446780/header.jpg?t=1792548454"}},{"@type":"ListItem","position":36,"item":{"@type":"Product","name":"DEVIL MAY CRY 5 + VERGIL","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"24.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-sb-4","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Inclui Devil May Cry 5 e personagem jogável Vergil com 80% OFF na Saideira da Black.","image":"https://assets.nuuvem.com/image/upload/v1/products/61e1eaf7e07ed3001783b28f/sharing_images/kf4cqwyrpjrrlpr3olr5.jpg"}},{"@type":"ListItem","position":37,"item":{"@type":"Product","name":"Dying Light: Definitive 10th Anniversary Edition","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"19.79","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-sb-5","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Edição definitiva de 10º aniversário com expansão The Following e pacotes extras por 84% OFF.","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239140/header.jpg"}},{"@type":"ListItem","position":38,"item":{"@type":"Product","name":"Resident Evil 7 Gold Edition & Village Gold Edition","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"85.46","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-sb-6","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Pacote com os dois jogos em edição Gold na mesma chave Steam por 67% OFF na Saideira da Black.","image":"https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/672a8bb724a46f59cea50b80/banners/qxhxtrk1psxzdvc5mxnt.jpg"}},{"@type":"ListItem","position":39,"item":{"@type":"Product","name":"DARK SOULS II: Scholar of the First Sin","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"68.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-sb-7","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Edição completa de Dark Souls II pela Bandai Namco com 55% OFF na Saideira da Black.","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/335300/header.jpg?t=1760721873"}},{"@type":"ListItem","position":40,"item":{"@type":"Product","name":"Life is Strange Remastered Collection","category":"Video Games > Aventura","offers":{"@type":"Offer","priceCurrency":"BRL","price":"37.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-sb-8","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Inclui Life is Strange Remastered e Before the Storm Remastered com 80% OFF na Nuuvem.","image":"https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/62b0c1d788f11f001601423f/banners/zoewb8acjg3gjkbesude.jpg"}},{"@type":"ListItem","position":41,"item":{"@type":"Product","name":"Life is Strange Complete Season (Episodes 1-5)","category":"Video Games > Aventura","offers":{"@type":"Offer","priceCurrency":"BRL","price":"5.54","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-nuu-sb-9","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Temporada completa (episódios 1 a 5) com 85% OFF por apenas R$ 5,54 na Saideira da Black.","image":"https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/5b48ea5f2a1c6e6d41eaa18a/sharing_images/d40yjefrgdrroi4x1i4w.jpg"}},{"@type":"ListItem","position":42,"item":{"@type":"Product","name":"Manor Lords (PC Steam — América Latina)","category":"Video Games > Estratégia","offers":{"@type":"Offer","priceCurrency":"BRL","price":"45.36","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-3","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Estratégia medieval e construção de cidades com 82% OFF na Instant Gaming (ref. 7,33 € — valor aprox. em BRL).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1363080/header.jpg?t=1795190328"}},{"@type":"ListItem","position":43,"item":{"@type":"Product","name":"Days Gone (PC Steam)","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"64.91","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-4","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Aventura de sobrevivência em mundo aberto na Instant Gaming (ref. 10,49 €).","image":"https://gaming-cdn.com/images/products/6791/616x353/days-gone-pc-jogo-steam-cover.jpg?v=1707322271"}},{"@type":"ListItem","position":44,"item":{"@type":"Product","name":"God of War: Ragnarök (PC Steam — América Latina)","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"153.40","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-5","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Inclui DLC Valhalla gratuita. Destaque entre os mais vendidos da Instant Gaming (ref. 24,79 € — aprox. em BRL).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg"}},{"@type":"ListItem","position":45,"item":{"@type":"Product","name":"Horizon Zero Dawn Remastered (PC Steam — América Latina)","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"105.14","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-6","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Versão remasterizada para PC com gráficos atualizados no Top 50 da Instant Gaming (ref. 16,99 € — aprox. em BRL).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2561580/header.jpg"}},{"@type":"ListItem","position":46,"item":{"@type":"Product","name":"Sackboy: Uma Grande Aventura (PC Steam)","category":"Video Games > Aventura","offers":{"@type":"Offer","priceCurrency":"BRL","price":"105.14","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-7","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Aventura em plataforma 3D solo ou co-op com 72% OFF na Instant Gaming (ref. 16,99 € — aprox. em BRL).","image":"https://gaming-cdn.com/images/products/9667/616x353/sackboy-uma-grande-aventura-pc-jogo-steam-cover.jpg?v=1742488181"}},{"@type":"ListItem","position":47,"item":{"@type":"Product","name":"Grand Theft Auto V Enhanced (PC Rockstar)","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"60.58","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-8","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Edição aprimorada de GTA V + GTA Online com 67% OFF no Top 50 da Instant Gaming (ref. 9,79 € — aprox. em BRL).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782"}},{"@type":"ListItem","position":48,"item":{"@type":"Product","name":"Assetto Corsa Competizione (PC Steam)","category":"Video Games > Corrida","offers":{"@type":"Offer","priceCurrency":"BRL","price":"24.07","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-9","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Simulador oficial do GT World Challenge com 90% OFF na Instant Gaming (ref. 3,89 €).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/805550/header.jpg"}},{"@type":"ListItem","position":49,"item":{"@type":"Product","name":"Mad Max (PC & Mac Steam)","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"10.46","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-10","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Clássico de ação em mundo aberto com 92% OFF no Top 50 da Instant Gaming (ref. 1,69 € — aprox. em BRL).","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/234140/header.jpg"}},{"@type":"ListItem","position":50,"item":{"@type":"Product","name":"Split Fiction (PC — EA App)","category":"Video Games > Aventura","offers":{"@type":"Offer","priceCurrency":"BRL","price":"233.23","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-11","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Aventura cooperativa dos criadores de It Takes Two com 25% OFF na Instant Gaming (ref. 37,69 € — aprox. em BRL).","image":"https://gaming-cdn.com/images/products/17864/616x353/split-fiction-pc-jogo-ea-app-cover.jpg?v=1741598146"}},{"@type":"ListItem","position":51,"item":{"@type":"Product","name":"Forza Horizon 5 Premium Edition (PC & Xbox)","category":"Video Games > Corrida","offers":{"@type":"Offer","priceCurrency":"BRL","price":"202.78","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-12","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Edição Premium para PC, Xbox One e Xbox Series X|S com preço direto em reais na Instant Gaming.","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg"}},{"@type":"ListItem","position":52,"item":{"@type":"Product","name":"Minecraft: Java & Bedrock Ultimate Collection (PC)","category":"Video Games > Aventura","offers":{"@type":"Offer","priceCurrency":"BRL","price":"160.78","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-13","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Coleção Ultimate para PC na Microsoft Store com 47% OFF e entrega digital imediata em reais.","image":"https://gaming-cdn.com/images/products/22260/616x353/minecraft-java-and-bedrock-edition-ultimate-collection-pc-microsoft-store-cover.jpg?v=1775125794"}},{"@type":"ListItem","position":53,"item":{"@type":"Product","name":"We Were Here Forever (PC Steam)","category":"Video Games > Indie","offers":{"@type":"Offer","priceCurrency":"BRL","price":"22.22","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-14","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Aventura cooperativa de quebra-cabeças na Seleção Black Friday da Instant Gaming (ref. 3,59 € — aprox. em BRL).","image":"https://gaming-cdn.com/images/products/11021/orig/we-were-here-forever-pc-jogo-steam-cover.jpg?v=1733910396"}},{"@type":"ListItem","position":54,"item":{"@type":"Product","name":"Dead Island 2 - Expansion Pass (PC Steam)","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"10.46","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-15","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Passe de expansões de Dead Island 2 para PC via Steam com 89% OFF (ref. 1,69 € — aprox. em BRL).","image":"https://gaming-cdn.com/images/products/18011/616x353/dead-island-2-expansion-pass-pc-jogo-steam-cover.jpg?v=1732034545"}},{"@type":"ListItem","position":55,"item":{"@type":"Product","name":"Medal of Honor (PC — EA App)","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"40.61","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-16","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Clássico FPS de ação em estoque na Instant Gaming com preço direto em reais e envio imediato.","image":"https://gaming-cdn.com/images/products/16852/orig/medal-of-honor-pc-jogo-ea-app-cover.jpg?v=1718876468"}},{"@type":"ListItem","position":56,"item":{"@type":"Product","name":"EA Sports FC 27 (PC — EA App)","category":"Video Games > Esporte","offers":{"@type":"Offer","priceCurrency":"BRL","price":"310.37","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-17","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Edição de PC para EA App disponível em reais na Instant Gaming com desconto sobre o preço cheio.","image":"https://gaming-cdn.com/images/products/21656/380x218/ea-sports-fc-27-pc-ea-app-cover.jpg?v=1793898000"}},{"@type":"ListItem","position":57,"item":{"@type":"Product","name":"Sacred Gold (PC Steam)","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"7.41","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-18","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"RPG de ação clássico com 87% OFF na Instant Gaming (ref. US$ 1,30 — aprox. em BRL).","image":"https://gaming-cdn.com/images/products/5308/616x353/sacred-gold-pc-game-steam-cover.jpg?v=1710771311"}},{"@type":"ListItem","position":58,"item":{"@type":"Product","name":"Diplomacy is Not an Option: Fog of War (PC Steam)","category":"Video Games > Estratégia","offers":{"@type":"Offer","priceCurrency":"BRL","price":"44.65","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-1","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Oferta na Instant Gaming em reais com ativação para PC via Steam e entrega instantânea da key.","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1272320/header.jpg"}},{"@type":"ListItem","position":59,"item":{"@type":"Product","name":"Final Fantasy Resonance — Pré-venda PC (Steam)","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"244.37","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-ig-2","seller":{"@type":"Organization","name":"Instant Gaming"}},"description":"Pré-venda de Final Fantasy Resonance para PC (Steam) na Instant Gaming (ref. 39,49 €).","image":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3259780/710da43babb2043f9f6ad0e50023e31167d94708/header.jpg?t=1796385715"}},{"@type":"ListItem","position":60,"item":{"@type":"Product","name":"FINAL FANTASY VII REBIRTH Digital Deluxe Edition","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"46.48","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-1","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Edição Digital Deluxe com livro de arte, trilha sonora e matérias extras no Mega Saldão da Nuuvem.","image":"https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/6893bb154524f0edee4eaf1b/sharing_images/aztrpbdwbucd6xxlzgnz.jpg"}},{"@type":"ListItem","position":61,"item":{"@type":"Product","name":"Black Myth: Wukong","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"160.00","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-3","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"RPG de ação inspirado na mitologia chinesa em oferta no Mega Saldão da Nuuvem para Steam.","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg"}},{"@type":"ListItem","position":62,"item":{"@type":"Product","name":"Resident Evil 4 Gold Edition","category":"Video Games > Terror","offers":{"@type":"Offer","priceCurrency":"BRL","price":"65.70","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-8","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Versão Gold Edition com jogo base, DLC Separate Ways e pacote extra com 70% de desconto.","image":"https://assets.nuuvem.com/image/upload/v1/products/635951f2bdc65c2b68ecb095/sharing_images/v3vemyhdxidsrbhwqlw7.jpg"}},{"@type":"ListItem","position":63,"item":{"@type":"Product","name":"Mortal Kombat 1 Definitive Edition","category":"Video Games > Luta","offers":{"@type":"Offer","priceCurrency":"BRL","price":"48.92","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-9","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Edição Definitiva com expansão Reina o Kaos e Pacotes de Kombate com 83% OFF na Nuuvem.","image":"https://assets.nuuvem.com/image/upload/v1/products/646686699af000001520ca83/sharing_images/fdksx22x69lqyvy3s8lc.jpg"}},{"@type":"ListItem","position":64,"item":{"@type":"Product","name":"NieR: Automata Game of the YoRHa Edition","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"40.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-10","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Aclamado RPG de ação da PlatinumGames e Square Enix com DLC incluída por 61% OFF.","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg"}},{"@type":"ListItem","position":65,"item":{"@type":"Product","name":"Monster Hunter World: Iceborne Master Edition","category":"Video Games > RPG","offers":{"@type":"Offer","priceCurrency":"BRL","price":"34.90","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-11","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Jogo base + expansão Iceborne com 86% de desconto na Nuuvem para ativação na Steam.","image":"https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5e1df343e8d4f2477e7b4029/banners/kpudqwqnoryjf17olsvs.jpg"}},{"@type":"ListItem","position":66,"item":{"@type":"Product","name":"Batman Arkham Collection","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"24.49","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-12","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Trilogia completa da Rocksteady com 91% OFF na Nuuvem. Chave oficial para PC na Steam.","image":"https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/208650/header.jpg"}},{"@type":"ListItem","position":67,"item":{"@type":"Product","name":"Middle-earth: Shadow of War Definitive Edition","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"12.49","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-14","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Maior desconto do saldão: 95% OFF com todas as expansões de história e Tribos Nêmesis.","image":"https://assets.nuuvem.com/image/upload/v1/products/5b841542881024053e889691/sharing_images/qe3xtnc9x0cwz7aoclq4.jpg"}},{"@type":"ListItem","position":68,"item":{"@type":"Product","name":"Sleeping Dogs Definitive Edition","category":"Video Games > Ação","offers":{"@type":"Offer","priceCurrency":"BRL","price":"8.39","availability":"https://schema.org/InStock","url":"https://centralkey.pages.dev/#oferta-game-15","seller":{"@type":"Organization","name":"Nuuvem"}},"description":"Clássico de ação em mundo aberto em Hong Kong com todas as DLCs por apenas R$ 8,39.","image":"https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/557dbbb669702d0a9cccaf00/sharing_images/vp6nyyuiap193yjjvrun.jpg"}}]}]}</script>
+  <script id="seoJsonLd" type="application/ld+json">{}</script>
 
   <!-- Fontes e bibliotecas via CDN (sem build) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,36 +76,6 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6BCB9P9"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
-
-  <!-- Formulário oculto estático para o Netlify Forms detectar no deploy -->
-  <form name="alertas-ofertas" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="hidden" name="form-name" value="alertas-ofertas" />
-    <input type="text" name="bot-field" />
-    <input type="email" name="email" />
-  </form>
-
-  <!-- Barra discreta exibida APENAS no modo admin (#admin) -->
-  <div id="adminModeBar" class="hidden bg-violet-950/95 border-b border-violet-500/40 text-violet-100 text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-        <span class="font-semibold">Modo Admin ativo</span>
-        <span id="adminDraftStatus" class="text-violet-300 hidden sm:inline">• Rascunho salvo só neste navegador até você baixar e publicar o index.html.</span>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" data-action="open-admin" class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-semibold transition">
-          Abrir Painel
-        </button>
-        <button type="button" data-action="reset-local-draft" class="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-violet-500/40 text-violet-200 font-semibold transition" title="Descartar alterações locais e recarregar o que está publicado">
-          Recarregar publicado
-        </button>
-        <button type="button" data-action="exit-admin-mode" class="px-2 py-1 rounded-lg text-violet-300 hover:text-white hover:bg-violet-900/60 transition">
-          Sair
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Navegação principal -->
   <header class="sticky top-0 z-40 bg-[#090d16]/95 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
@@ -172,7 +164,7 @@
       </div>
     </section>
 
-    <!-- Banner discreto do Canal de Ofertas (visível quando channelUrl estiver preenchido ou como aviso no Modo Admin) -->
+    <!-- Banner discreto do Canal de Ofertas (visível quando channelUrl estiver preenchido) -->
     <section id="channelBannerSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 hidden">
       <div id="channelBannerInner" class="rounded-2xl bg-[#111827] border border-emerald-500/30 px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <!-- Preenchido via JS -->
@@ -341,7 +333,7 @@
 
       <!-- Grade de jogos -->
       <div id="offersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Preenchido via JS -->
+        <!-- BUILD:OFFERS_GRID_START --><!-- BUILD:OFFERS_GRID_END -->
       </div>
 
       <!-- Estado vazio -->
@@ -357,8 +349,8 @@
       </div>
     </section>
 
-    <!-- Captura de e-mail discreta (Netlify Forms, sem pop-up) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <!-- Captura de e-mail discreta (Web3Forms; exibida apenas se brand.newsletterAccessKey estiver preenchida) -->
+    <section id="newsletterSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 hidden">
       <div class="rounded-3xl bg-[#111827] border border-slate-800/90 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="space-y-1 max-w-xl">
           <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400">
@@ -366,30 +358,35 @@
             <span>Alerta de quedas de preço</span>
           </div>
           <h2 class="text-base sm:text-lg font-extrabold text-white">Receba os maiores descontos de PC no e-mail</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Só enviamos promoções fortes de Nuuvem e Instant Gaming. Sem spam.</p>
+          <p class="text-xs sm:text-sm text-slate-400">Só enviamos promoções fortes das lojas parceiras. Sem spam.</p>
         </div>
 
-        <form id="newsletterForm" name="alertas-ofertas" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto lg:min-w-[420px]">
-          <input type="hidden" name="form-name" value="alertas-ofertas" />
-          <p class="hidden"><label>Não preencha: <input name="bot-field" /></label></p>
-          <input
-            id="newsletterEmail"
-            name="email"
-            type="email"
-            required
-            placeholder="seuemail@exemplo.com"
-            aria-label="Seu e-mail para alertas de ofertas"
-            class="flex-1 px-4 py-2.5 text-sm bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent"
-          />
-          <button type="submit" id="newsletterBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold btn-accent shrink-0">
-            Quero receber
-          </button>
+        <form id="newsletterForm" class="flex flex-col gap-2.5 w-full lg:w-auto lg:min-w-[440px]">
+          <input type="checkbox" name="botcheck" id="newsletterBotcheck" class="hidden" tabindex="-1" autocomplete="off" />
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <input
+              id="newsletterEmail"
+              name="email"
+              type="email"
+              required
+              placeholder="seuemail@exemplo.com"
+              aria-label="Seu e-mail para alertas de ofertas"
+              class="flex-1 px-4 py-2.5 text-sm bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent"
+            />
+            <button type="submit" id="newsletterBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold btn-accent shrink-0">
+              Quero receber
+            </button>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
+            <input id="newsletterPrivacyCheck" type="checkbox" required class="w-4 h-4 rounded accent-violet-500" />
+            <span>Li e concordo com a <a href="/privacidade/" class="text-violet-300 hover:text-white underline">Política de Privacidade</a></span>
+          </label>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé com aviso de afiliado visível; botão Admin oculto até abrir #admin -->
+  <!-- Rodapé com aviso de afiliado, privacidade e controle de cookies -->
   <footer class="bg-[#0c111d] border-t border-slate-800/80 py-7 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="space-y-1 max-w-3xl">
@@ -398,11 +395,11 @@
           Transparência (links de afiliado): esta vitrine participa de programas de afiliados (Nuuvem, Instant Gaming e lojas parceiras). Ao comprar pelos nossos links, podemos receber uma comissão sem nenhum custo extra para você. Preços, estoques de chaves e valores aproximados convertidos de euro/dólar podem variar conforme a loja e o câmbio.
         </p>
       </div>
-      <!-- Oculto para visitantes comuns; liberado via #admin ou Ctrl+Shift+A -->
-      <button type="button" id="btnOpenAdmin" data-action="open-admin" class="hidden inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-violet-500/40 transition shrink-0">
-        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-        <span>Painel Admin</span>
-      </button>
+      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 shrink-0">
+        <a href="/privacidade/" class="hover:text-white underline transition">Privacidade</a>
+        <span aria-hidden="true">•</span>
+        <button type="button" data-action="open-cookie-banner" class="hover:text-white underline transition">Alterar cookies</button>
+      </div>
     </div>
   </footer>
 
@@ -428,12 +425,12 @@
   </div>
 
   <!-- Modal compacto de Compartilhar (WhatsApp, Telegram, Copiar) -->
-  <div id="shareModal" class="fixed inset-0 z-[55] hidden items-end sm:items-center justify-center p-4">
-    <div data-action="close-share" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
-    <div class="relative bg-[#111827] border border-slate-700 rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-4">
+  <div id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalHeading" class="fixed inset-0 z-[55] hidden items-end sm:items-center justify-center p-4">
+    <div data-action="close-share" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div id="shareModalPanel" tabindex="-1" class="relative bg-[#111827] border border-slate-700 rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-4 outline-none">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Compartilhar oferta</span>
+          <span id="shareModalHeading" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Compartilhar oferta</span>
           <h3 id="shareModalTitle" class="text-sm font-extrabold text-white line-clamp-2 mt-0.5"></h3>
           <p id="shareModalPrice" class="text-xs text-emerald-400 font-semibold mt-0.5"></p>
         </div>
@@ -463,2114 +460,36 @@
     </div>
   </div>
 
-  <!-- Painel Admin (Drawer lateral) -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden">
-    <div data-action="close-admin" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-full max-w-2xl bg-[#111827] text-slate-100 border-l border-slate-800 shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-5 sm:px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-3 bg-[#0c111d]">
-        <div>
-          <h2 class="text-lg font-bold text-white">Painel Admin — Ofertas</h2>
-          <p class="text-xs text-slate-400">Edições ficam só neste navegador até você baixar o index.html e subir no Netlify.</p>
-        </div>
-        <button type="button" data-action="close-admin" class="p-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition" aria-label="Fechar painel">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="px-5 sm:px-6 pt-3 border-b border-slate-800 flex items-center gap-1 overflow-x-auto no-scrollbar bg-[#0c111d]">
-        <button type="button" data-admin-tab="offers" class="admin-tab px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-violet-500 text-violet-300 whitespace-nowrap">
-          Minhas Ofertas
-        </button>
-        <button type="button" data-admin-tab="form" class="admin-tab px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">
-          + Nova / Editar
-        </button>
-        <button type="button" data-admin-tab="brand" class="admin-tab px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">
-          Marca & Afiliados
-        </button>
-        <button type="button" data-admin-tab="publish" class="admin-tab px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap">
-          Publicar & Backup
-        </button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto p-5 sm:p-6">
-        <!-- ABA 1: Lista de ofertas -->
-        <div id="tabOffers" class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-400">
-              <span>Total: <strong id="adminTotalCount" class="text-white">0</strong></span>
-              <span>•</span>
-              <span>Ativas: <strong id="adminActiveCount" class="text-emerald-400">0</strong></span>
-              <span>•</span>
-              <span>Cliques locais: <strong id="adminTotalClicks" class="text-white">0</strong></span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-action="open-paste-json" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
-                Colar JSON
-              </button>
-              <button type="button" data-action="open-new-offer" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold btn-accent transition inline-flex items-center gap-1">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                Adicionar
-              </button>
-            </div>
-          </div>
-
-          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
-            <strong class="text-slate-200">Sobre "cliques locais":</strong> este contador registra apenas os cliques feitos <strong>neste navegador</strong> durante o modo admin. A contagem real de todos os visitantes aparece no seu <strong>Google Tag Manager / GA4</strong> pelo evento <code class="text-violet-300">offer_click</code>.
-          </div>
-
-          <input
-            id="adminSearchInput"
-            type="search"
-            placeholder="Filtrar ofertas no admin por nome ou loja..."
-            class="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent"
-          />
-
-          <div id="adminOffersList" class="space-y-2.5"></div>
-        </div>
-
-        <!-- ABA 2: Formulário de oferta -->
-        <div id="tabForm" class="hidden">
-          <form id="offerForm" class="space-y-4">
-            <input type="hidden" id="fieldId" />
-            <div class="flex items-center justify-between">
-              <h3 id="formHeading" class="text-base font-bold text-white">Cadastrar Nova Promoção</h3>
-              <button type="button" id="btnCancelEdit" data-action="reset-form" class="hidden text-xs font-semibold text-slate-400 hover:text-white">
-                Cancelar edição
-              </button>
-            </div>
-
-            <div>
-              <label for="fieldTitle" class="block text-xs font-semibold text-slate-300 mb-1">Nome do jogo *</label>
-              <input id="fieldTitle" type="text" required placeholder="Ex: Elden Ring (PC Steam)" class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent" />
-            </div>
-
-            <div>
-              <label for="fieldUrl" class="block text-xs font-semibold text-slate-300 mb-1">Link limpo da oferta (loja detectada automaticamente) *</label>
-              <input id="fieldUrl" type="url" required placeholder="https://www.nuuvem.com/br-pt/item/..." class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent" />
-              <p id="urlDetectHint" class="text-[11px] text-slate-400 mt-1">Os parâmetros de afiliado são aplicados automaticamente por safeUrl().</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="fieldStore" class="block text-xs font-semibold text-slate-300 mb-1">Loja</label>
-                <select id="fieldStore" class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white rounded-xl ring-accent">
-                  <!-- Preenchido via JS -->
-                </select>
-              </div>
-              <div>
-                <label for="fieldCategory" class="block text-xs font-semibold text-slate-300 mb-1">Categoria</label>
-                <select id="fieldCategory" class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white rounded-xl ring-accent">
-                  <option value="Ação">Ação</option>
-                  <option value="RPG">RPG</option>
-                  <option value="Terror">Terror</option>
-                  <option value="Aventura">Aventura</option>
-                  <option value="Indie">Indie</option>
-                  <option value="Corrida">Corrida</option>
-                  <option value="Luta">Luta</option>
-                  <option value="Estratégia">Estratégia</option>
-                  <option value="Simulação">Simulação</option>
-                  <option value="Esporte">Esporte</option>
-                  <option value="Outro">Outro</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="fieldOriginalPrice" class="block text-xs font-semibold text-slate-300 mb-1">Preço normal (R$)</label>
-                <input id="fieldOriginalPrice" type="number" step="0.01" min="0" placeholder="249.90" class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent" />
-              </div>
-              <div>
-                <label for="fieldPromoPrice" class="block text-xs font-semibold text-slate-300 mb-1">Preço oferta (R$) *</label>
-                <input id="fieldPromoPrice" type="number" step="0.01" min="0" required placeholder="49.90" class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Desconto</label>
-                <div id="discountPreview" class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl bg-slate-900 text-slate-400 border border-slate-700">
-                  0% OFF
-                </div>
-              </div>
-            </div>
-
-            <!-- Preço aproximado em euro -->
-            <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-              <label class="inline-flex items-center gap-2 cursor-pointer">
-                <input id="fieldApproxPrice" type="checkbox" class="w-4 h-4 rounded accent-violet-500" />
-                <span class="text-xs font-semibold text-slate-200">Preço aproximado (~R$ / câmbio)</span>
-              </label>
-              <div>
-                <input id="fieldEurRef" type="text" placeholder="Ref. moeda (ex: 9,49 €)" class="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-lg ring-accent" />
-              </div>
-            </div>
-
-            <!-- Validade real e conferência -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="fieldExpiresAt" class="block text-xs font-semibold text-slate-300 mb-1">Termina em (opcional — só data real)</label>
-                <input id="fieldExpiresAt" type="datetime-local" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-900 border border-slate-700 text-white rounded-xl ring-accent" />
-              </div>
-              <div>
-                <label for="fieldCheckedAt" class="block text-xs font-semibold text-slate-300 mb-1">Preço conferido em (opcional)</label>
-                <input id="fieldCheckedAt" type="date" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-900 border border-slate-700 text-white rounded-xl ring-accent" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="fieldTag" class="block text-xs font-semibold text-slate-300 mb-1">Ativação / Selo (opcional)</label>
-                <input id="fieldTag" type="text" placeholder="Ex: Chave Steam • -85%" class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent" />
-              </div>
-              <div>
-                <label for="fieldCoupon" class="block text-xs font-semibold text-slate-300 mb-1">Cupom de desconto (opcional)</label>
-                <input id="fieldCoupon" type="text" placeholder="Ex: NUUVEM10" class="w-full px-3.5 py-2.5 text-sm uppercase bg-slate-900 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent" />
-              </div>
-            </div>
-
-            <div>
-              <label for="fieldGroupKey" class="block text-xs font-semibold text-slate-300 mb-1">Chave do comparador de lojas (opcional)</label>
-              <input id="fieldGroupKey" type="text" placeholder="Ex: dying-light-2 (use o mesmo texto nas 2 lojas)" class="w-full px-3.5 py-2 text-xs bg-slate-900 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent" />
-              <p class="text-[11px] text-slate-400 mt-1">Quando 2+ ofertas ativas tiverem a mesma chave, aparecem juntas no mesmo card com selo "Melhor preço".</p>
-            </div>
-
-            <div>
-              <label for="fieldDescription" class="block text-xs font-semibold text-slate-300 mb-1">Descrição curta</label>
-              <textarea id="fieldDescription" rows="2" placeholder="Detalhes da edição, DLCs incluídas ou ativação..." class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white placeholder-slate-500 rounded-xl ring-accent"></textarea>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5">
-              <label for="fieldImage" class="block text-xs font-semibold text-slate-300">Capa do jogo (URL ou envio)</label>
-              <input id="fieldImage" type="text" placeholder="https://..." class="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-lg ring-accent" />
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer transition">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Enviar capa</span>
-                  <input id="fieldImageFile" type="file" accept="image/*" class="hidden" />
-                </label>
-                <span id="imageUploadStatus" class="text-[11px] text-slate-400">Opcional.</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-5 pt-1">
-              <label class="inline-flex items-center gap-2 cursor-pointer">
-                <input id="fieldFeatured" type="checkbox" class="w-4 h-4 rounded accent-violet-500" />
-                <span class="text-xs font-semibold text-slate-200">Marcar como Destaque</span>
-              </label>
-              <label class="inline-flex items-center gap-2 cursor-pointer">
-                <input id="fieldActive" type="checkbox" checked class="w-4 h-4 rounded accent-violet-500" />
-                <span class="text-xs font-semibold text-slate-200">Visível na vitrine</span>
-              </label>
-            </div>
-
-            <div class="pt-2 flex items-center gap-2.5">
-              <button type="submit" class="flex-1 py-3 rounded-xl text-sm font-bold btn-accent">
-                Salvar Promoção
-              </button>
-              <button type="button" data-action="reset-form" class="px-4 py-3 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-                Limpar
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- ABA 3: Marca, Canal e Lojas de Afiliado -->
-        <div id="tabBrand" class="hidden space-y-6">
-          <form id="brandForm" class="space-y-4">
-            <h3 class="text-base font-bold text-white">Identidade e SEO</h3>
-
-            <div>
-              <label for="brandNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Nome do site</label>
-              <input id="brandNameInput" type="text" required class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white rounded-xl ring-accent" />
-            </div>
-
-            <div>
-              <label for="brandBadgeInput" class="block text-xs font-semibold text-slate-300 mb-1">Etiqueta do topo</label>
-              <input id="brandBadgeInput" type="text" class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white rounded-xl ring-accent" />
-            </div>
-
-            <div>
-              <label for="brandHeadlineInput" class="block text-xs font-semibold text-slate-300 mb-1">Título principal</label>
-              <input id="brandHeadlineInput" type="text" required class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white rounded-xl ring-accent" />
-            </div>
-
-            <div>
-              <label for="brandSubtitleInput" class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo</label>
-              <textarea id="brandSubtitleInput" rows="2" class="w-full px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-700 text-white rounded-xl ring-accent"></textarea>
-            </div>
-
-            <div>
-              <label for="brandSiteUrlInput" class="block text-xs font-semibold text-slate-300 mb-1">URL pública do site (para SEO, canonical e JSON-LD)</label>
-              <input id="brandSiteUrlInput" type="url" placeholder="https://centralkey.pages.dev" class="w-full px-3.5 py-2.5 text-xs font-mono bg-slate-900 border border-slate-700 text-slate-200 rounded-xl ring-accent" />
-            </div>
-
-            <!-- Canal de ofertas -->
-            <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 space-y-3">
-              <h4 class="text-sm font-bold text-emerald-300">Canal de Ofertas (banner + botão fixo)</h4>
-              <p class="text-[11px] text-slate-400">Cole o link do seu grupo/canal para exibir o banner discreto e o botão flutuante aos visitantes.</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="brandChannelPlatformInput" class="block text-xs font-semibold text-slate-300 mb-1">Plataforma</label>
-                  <select id="brandChannelPlatformInput" class="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-700 text-white rounded-lg ring-accent">
-                    <option value="Telegram">Telegram</option>
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="Discord">Discord</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="brandChannelLabelInput" class="block text-xs font-semibold text-slate-300 mb-1">Texto do botão</label>
-                  <input id="brandChannelLabelInput" type="text" placeholder="Entrar no Canal de Ofertas" class="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-700 text-white rounded-lg ring-accent" />
-                </div>
-              </div>
-              <div>
-                <label for="brandChannelUrlInput" class="block text-xs font-semibold text-slate-300 mb-1">Link do canal (WhatsApp / Telegram / Discord)</label>
-                <input id="brandChannelUrlInput" type="url" placeholder="https://t.me/seucanal ou https://chat.whatsapp.com/..." class="w-full px-3 py-2 text-xs bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-lg ring-accent" />
-              </div>
-            </div>
-
-            <!-- Parâmetros de afiliado principais -->
-            <div class="space-y-3 pt-1">
-              <h4 class="text-sm font-bold text-white">Parâmetros de Afiliado</h4>
-              <div>
-                <label for="brandNuuvemParamsInput" class="block text-xs font-semibold text-slate-300 mb-1">Nuuvem (nuuvem.com)</label>
-                <input id="brandNuuvemParamsInput" type="text" class="w-full px-3.5 py-2.5 text-xs font-mono bg-slate-900 border border-slate-700 text-emerald-300 rounded-xl ring-accent" />
-              </div>
-              <div>
-                <label for="brandInstantParamsInput" class="block text-xs font-semibold text-slate-300 mb-1">Instant Gaming (instant-gaming.com)</label>
-                <input id="brandInstantParamsInput" type="text" class="w-full px-3.5 py-2.5 text-xs font-mono bg-slate-900 border border-slate-700 text-orange-300 rounded-xl ring-accent" />
-              </div>
-            </div>
-
-            <!-- Lojas extras cadastráveis -->
-            <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
-              <h4 class="text-sm font-bold text-white">Outras lojas de afiliado</h4>
-              <div id="customStoresList" class="space-y-2"></div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <input id="newStoreName" type="text" placeholder="Nome (ex: Green Man Gaming)" class="px-3 py-2 text-xs bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-lg ring-accent" />
-                <input id="newStoreDomain" type="text" placeholder="Domínio (ex: greenmangaming.com)" class="px-3 py-2 text-xs bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-lg ring-accent" />
-                <input id="newStoreParams" type="text" placeholder="Parâmetro (ex: aff=centralkey)" class="px-3 py-2 text-xs font-mono bg-slate-950 border border-slate-700 text-white placeholder-slate-500 rounded-lg ring-accent" />
-              </div>
-              <button type="button" data-action="add-custom-store" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                Adicionar loja
-              </button>
-            </div>
-
-            <div>
-              <span class="block text-xs font-semibold text-slate-300 mb-2">Cor do tema</span>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <button type="button" data-theme-choice="violet" class="theme-btn flex items-center justify-center gap-2 py-2.5 rounded-xl border text-xs font-semibold transition">
-                  <span class="w-3.5 h-3.5 rounded-full bg-violet-500"></span>
-                  Violeta
-                </button>
-                <button type="button" data-theme-choice="emerald" class="theme-btn flex items-center justify-center gap-2 py-2.5 rounded-xl border text-xs font-semibold transition">
-                  <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
-                  Verde
-                </button>
-                <button type="button" data-theme-choice="blue" class="theme-btn flex items-center justify-center gap-2 py-2.5 rounded-xl border text-xs font-semibold transition">
-                  <span class="w-3.5 h-3.5 rounded-full bg-blue-500"></span>
-                  Azul
-                </button>
-                <button type="button" data-theme-choice="rose" class="theme-btn flex items-center justify-center gap-2 py-2.5 rounded-xl border text-xs font-semibold transition">
-                  <span class="w-3.5 h-3.5 rounded-full bg-rose-500"></span>
-                  Carmesim
-                </button>
-              </div>
-            </div>
-
-            <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold btn-accent">
-              Salvar Configurações
-            </button>
-          </form>
-        </div>
-
-        <!-- ABA 4: Publicar, Backup & Importar JSON em lote -->
-        <div id="tabPublish" class="hidden space-y-5">
-          <div class="p-4 rounded-2xl bg-violet-950/50 border border-violet-500/35 space-y-2.5">
-            <div class="flex items-center gap-2 text-violet-200 font-bold text-sm">
-              <i data-lucide="globe" class="w-4 h-4"></i>
-              <span>Baixar site pronto para o Netlify (index.html)</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Exporta um <strong>index.html</strong> limpo já com suas ofertas, links de afiliado, SEO (JSON-LD) atualizados e Painel Admin oculto para visitantes.
-            </p>
-            <button type="button" data-action="download-html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold btn-accent transition">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              Baixar index.html atualizado
-            </button>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h4 class="text-sm font-bold text-white">Backup por arquivo (JSON)</h4>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button type="button" data-action="export-json" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-100 transition">
-                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-                Exportar JSON
-              </button>
-              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-100 cursor-pointer transition">
-                <i data-lucide="file-up" class="w-3.5 h-3.5"></i>
-                <span>Importar arquivo JSON</span>
-                <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
-              </label>
-            </div>
-          </div>
-
-          <!-- Importação rápida colando JSON (várias ofertas de uma vez) -->
-          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <div>
-              <h4 class="text-sm font-bold text-white">Importar várias ofertas colando JSON</h4>
-              <p class="text-[11px] text-slate-400 mt-0.5">Aceita um backup completo <code>{"brand": ..., "offers": [...]}</code> ou uma lista simples <code>[{...}, {...}]</code>.</p>
-            </div>
-            <textarea
-              id="pasteJsonTextarea"
-              rows="6"
-              placeholder='[{"title": "Jogo X", "url": "https://www.nuuvem.com/br-pt/item/...", "store": "Nuuvem", "originalPrice": 199.9, "promoPrice": 39.9, "category": "RPG"}]'
-              class="w-full p-3 text-xs font-mono bg-slate-950 border border-slate-700 text-slate-200 placeholder-slate-600 rounded-xl ring-accent"
-            ></textarea>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" data-action="import-paste-merge" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
-                Adicionar / Mesclar
-              </button>
-              <button type="button" data-action="import-paste-replace" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-rose-600 border border-slate-700 text-slate-200 transition">
-                Substituir catálogo
-              </button>
-            </div>
-          </div>
-
-          <!-- Recuperar rascunho v13 antigo se existir no navegador -->
-          <div id="legacyMigrationBox" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/35 space-y-2">
-            <h4 class="text-xs font-bold text-amber-200">Rascunho antigo encontrado (v13)</h4>
-            <p class="text-[11px] text-amber-100/80">Detectamos edições salvas da versão anterior neste navegador. Se quiser mesclar ofertas antigas que não estejam no catálogo atual, clique abaixo.</p>
-            <button type="button" data-action="merge-legacy-v13" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
-              Mesclar rascunho v13
-            </button>
-          </div>
-        </div>
-      </div>
+  <!-- Banner discreto de consentimento de cookies (LGPD / Google Consent Mode v2) -->
+  <div id="cookieBanner" role="region" aria-label="Preferências de cookies" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 hidden rounded-2xl bg-[#111827] border border-slate-700 p-4 shadow-2xl">
+    <p class="text-xs text-slate-200 leading-relaxed">
+      Usamos cookies para estatísticas de acesso (Google Tag Manager) e medição dos links de afiliado. Veja nossa <a href="/privacidade/" class="text-violet-300 hover:text-white underline">Política de Privacidade</a>.
+    </p>
+    <div class="flex items-center justify-end gap-2 mt-3">
+      <button type="button" data-action="reject-cookies" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        Recusar
+      </button>
+      <button type="button" data-action="accept-cookies" class="px-3.5 py-1.5 rounded-lg text-xs font-bold btn-accent transition">
+        Aceitar
+      </button>
     </div>
   </div>
 
-  <!-- Modal de confirmação -->
-  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
-    <div data-action="cancel-confirm" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
-    <div class="relative bg-[#111827] rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-700 space-y-4">
-      <h3 id="confirmTitle" class="text-base font-bold text-white">Confirmar ação</h3>
-      <p id="confirmMessage" class="text-sm text-slate-300">Tem certeza que deseja continuar?</p>
-      <div class="flex items-center justify-end gap-2 pt-1">
-        <button type="button" data-action="cancel-confirm" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-          Cancelar
-        </button>
-        <button type="button" id="confirmOkBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">
-          Confirmar
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Container de avisos (toasts) -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
     // EMBEDDED_INITIAL_DATA_START
-    const INITIAL_DATA = {
-  "brand": {
-    "name": "Central Key",
-    "badge": "Promoções de hoje • 09/12",
-    "headline": "As melhores promoções de jogos e keys digitais em um só lugar",
-    "subtitle": "Curadoria diária de descontos na Nuuvem, Instant Gaming e Steam. Chaves oficiais verificadas com descontos de até 95% OFF.",
-    "nuuvemParams": "utm_source=afiliadosbf26&utm_content=uy6dg3n",
-    "instantGamingParams": "igr=Mobgamer",
-    "theme": "violet",
-    "siteUrl": "https://centralkey.pages.dev",
-    "channelUrl": "",
-    "channelPlatform": "Telegram",
-    "channelLabel": "Entrar no Canal de Ofertas",
-    "customStores": []
-  },
-  "offers": [
-    {
-      "id": "nuu-0912-1",
-      "title": "Resident Evil 4",
-      "url": "https://www.nuuvem.com/br-pt/item/resident-evil-4-remake",
-      "store": "Nuuvem",
-      "originalPrice": 169.0,
-      "promoPrice": 32.99,
-      "coupon": "",
-      "tag": "80% OFF",
-      "description": "Remake aclamado de Resident Evil 4 para PC via Steam com 80% OFF na campanha Última Fase The Game Awards da Nuuvem.",
-      "image": "https://assets.nuuvem.com/image/upload/v1/products/635951f2bdc65c2b68ecb095/sharing_images/pfkn6qcrmcyhlzoxoqfv.jpg",
-      "featured": true,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-2",
-      "title": "Resident Evil Remake Trilogy",
-      "url": "https://www.nuuvem.com/br-pt/item/resident-evil-remake-trilogy",
-      "store": "Nuuvem",
-      "originalPrice": 299.0,
-      "promoPrice": 125.58,
-      "coupon": "",
-      "tag": "58% OFF",
-      "description": "Pacote completo com RE2 Deluxe, RE3 + Classic Costume Pack + Resistance e RE4 Gold Edition + Mercenaries (Steam) com 58% OFF na Nuuvem.",
-      "image": "https://assets.nuuvem.com/image/upload/t_screenshot_full/v1/products/672a8cae24a46f59cea50b9c/screenshots/tmcgknkaziupnrxwdyq1.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-3",
-      "title": "007 First Light",
-      "url": "https://www.nuuvem.com/br-pt/item/007-first-light",
-      "store": "Nuuvem",
-      "originalPrice": 299.0,
-      "promoPrice": 118.9,
-      "coupon": "",
-      "tag": "60% OFF",
-      "description": "Aventura de espionagem de James Bond da IO Interactive com 60% OFF na campanha Última Fase The Game Awards da Nuuvem (Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3768760/be65391533f072e79699be70ef2d47b7b2ac57ee/header_alt_assets_5.jpg?t=1796125511",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-4",
-      "title": "Clair Obscur: Expedition 33",
-      "url": "https://www.nuuvem.com/br-pt/item/clair-obscur-expedition-33",
-      "store": "Nuuvem",
-      "originalPrice": 199.0,
-      "promoPrice": 129.9,
-      "coupon": "",
-      "tag": "34% OFF",
-      "description": "RPG por turnos com mecânicas em tempo real em Unreal Engine 5 na campanha Última Fase The Game Awards da Nuuvem (Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1903340/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-5",
-      "title": "Lords of the Fallen",
-      "url": "https://www.nuuvem.com/br-pt/item/lords-of-the-fallen-remake",
-      "store": "Nuuvem",
-      "originalPrice": 119.0,
-      "promoPrice": 34.9,
-      "coupon": "",
-      "tag": "70% OFF",
-      "description": "RPG soulslike sombrio com dois mundos paralelos e modo co-op online com 70% OFF na Nuuvem (Steam).",
-      "image": "https://assets.nuuvem.com/image/upload/v1/products/64667c3817cacd001963532a/sharing_images/xwjuanbbz0pyv4gwvkh9.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-6",
-      "title": "HITMAN WORLD OF ASSASSINATION",
-      "url": "https://www.nuuvem.com/br-pt/item/hitman-world-of-assassination",
-      "store": "Nuuvem",
-      "originalPrice": 188.99,
-      "promoPrice": 64.9,
-      "coupon": "",
-      "tag": "65% OFF",
-      "description": "Trilogia moderna do Agente 47 reunida em uma edição definitiva de furtividade e espionagem com 65% OFF na Nuuvem (Steam).",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/62ed2fdb84da49032e1d3caa/banners/r6edfselnjymgd1nnwvq.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-7",
-      "title": "Little Nightmares III",
-      "url": "https://www.nuuvem.com/br-pt/item/little-nightmares-iii",
-      "store": "Nuuvem",
-      "originalPrice": 183.03,
-      "promoPrice": 84.9,
-      "coupon": "",
-      "tag": "53% OFF",
-      "description": "Aventura de suspense atmosférico solo ou co-op online pela Espiral com 53% OFF na campanha The Game Awards da Nuuvem (Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1392860/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-8",
-      "title": "CODE VEIN II",
-      "url": "https://www.nuuvem.com/br-pt/item/code-vein-ii",
-      "store": "Nuuvem",
-      "originalPrice": 304.5,
-      "promoPrice": 149.9,
-      "coupon": "",
-      "tag": "50% OFF",
-      "description": "RPG de ação anime soulslike da Bandai Namco com 50% OFF na campanha Última Fase The Game Awards da Nuuvem (Steam).",
-      "image": "https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/68dd46a4156230af42e31e3c/sharing_images/k7pyhgvkyr4trzo1kepn.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-9",
-      "title": "Lies of P: Overture Bundle",
-      "url": "https://www.nuuvem.com/br-pt/item/lies-of-p-overture-bundle",
-      "store": "Nuuvem",
-      "originalPrice": 374.85,
-      "promoPrice": 199.9,
-      "coupon": "",
-      "tag": "46% OFF",
-      "description": "Pacote com o jogo base Lies of P + expansão prequela Overture com 46% OFF na campanha The Game Awards da Nuuvem (Steam).",
-      "image": "https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/68487883887399ce44083c5b/sharing_images/v4nqqmrb2m9gsnjxk12a.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0912-10",
-      "title": "Crimson Desert Enhanced",
-      "url": "https://www.nuuvem.com/br-pt/item/crimson-desert-enhanced",
-      "store": "Nuuvem",
-      "originalPrice": 349.99,
-      "promoPrice": 209.99,
-      "coupon": "",
-      "tag": "40% OFF",
-      "description": "Aventura de ação em mundo aberto no continente de Pywel da Pearl Abyss com 40% OFF na Nuuvem (Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3321460/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0912-1",
-      "title": "Red Dead Redemption 2 (PC Rockstar)",
-      "url": "https://www.instant-gaming.com/pt/5679-comprar-red-dead-redemption-2-pc-jogo-rockstar/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 80.38,
-      "coupon": "",
-      "tag": "78% OFF",
-      "description": "Clássico épico de velho oeste da Rockstar Games em mundo aberto com 78% OFF no Top 50 da Instant Gaming (ref. 12,99 € — aprox. em BRL).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796774400000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": true,
-      "eurRef": "12,99 €",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-1",
-      "title": "FINAL FANTASY VII REBIRTH",
-      "url": "https://www.nuuvem.com/br-pt/item/final-fantasy-vii-rebirth",
-      "store": "Nuuvem",
-      "originalPrice": 219.9,
-      "promoPrice": 31.9,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Segundo capítulo da trilogia remake de Final Fantasy VII com 85% OFF na Saideira da Black da Nuuvem (chave Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2909400/64a1006a85342c7d3e4b1e1b8e562fee2dc86578/header.jpg?t=1793774936",
-      "featured": false,
-      "active": false,
-      "clicks": 0,
-      "createdAt": 1796601623000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-2",
-      "title": "RESIDENT EVIL 2 / BIOHAZARD RE:2",
-      "url": "https://www.nuuvem.com/br-pt/item/resident-evil-2-biohazard-re-2",
-      "store": "Nuuvem",
-      "originalPrice": 169.0,
-      "promoPrice": 27.9,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Remake aclamado de survival horror em Raccoon City com 83% OFF na Saideira da Black da Nuuvem (chave Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg?t=1779433152",
-      "featured": true,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601622000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-3",
-      "title": "Street Fighter 6",
-      "url": "https://www.nuuvem.com/br-pt/item/street-fighter-6",
-      "store": "Nuuvem",
-      "originalPrice": 179.0,
-      "promoPrice": 59.99,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Luta da Capcom com modos World Tour, Fighting Ground e Battle Hub por 66% OFF na Saideira da Black da Nuuvem (Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1364780/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601621000,
-      "category": "Luta",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-4",
-      "title": "Monster Hunter Wilds",
-      "url": "https://www.nuuvem.com/br-pt/item/monster-hunter-wilds",
-      "store": "Nuuvem",
-      "originalPrice": 169.0,
-      "promoPrice": 94.99,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Caçada de nova geração da Capcom com 43% OFF na Saideira da Black da Nuuvem (chave Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2246340/header.jpg?t=1796260696",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601620000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-5",
-      "title": "Resident Evil Village",
-      "url": "https://www.nuuvem.com/br-pt/item/resident-evil-village",
-      "store": "Nuuvem",
-      "originalPrice": 169.0,
-      "promoPrice": 33.9,
-      "coupon": "",
-      "tag": "79% OFF",
-      "description": "Survival horror em primeira pessoa da Capcom com 79% OFF na Nuuvem (Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601619000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-6",
-      "title": "Resident Evil 5 - Gold Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/resident-evil-5-gold-edition",
-      "store": "Nuuvem",
-      "originalPrice": 89.0,
-      "promoPrice": 22.25,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Edição completa com expansões e modo cooperativo com 75% OFF na Saideira da Black da Nuuvem (Steam).",
-      "image": "https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/557dbbd969702d0a9cc4bb00/sharing_images/a6ftvslhjda0vrblomcn.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601618000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-7",
-      "title": "Life is Strange: Before the Storm",
-      "url": "https://www.nuuvem.com/br-pt/item/life-strange-storm",
-      "store": "Nuuvem",
-      "originalPrice": 44.99,
-      "promoPrice": 8.99,
-      "coupon": "",
-      "tag": "Saideira da Black • Abaixo de R$ 10",
-      "description": "Aventura narrativa premiada com 80% OFF por menos de R$ 10 na Saideira da Black da Nuuvem (chave Steam).",
-      "image": "https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/596f6d0defd2f00a3a0004a2/sharing_images/iivqeriuyesjgqzhbun8.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601617000,
-      "category": "Aventura",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-8",
-      "title": "DARK SOULS III",
-      "url": "https://www.nuuvem.com/br-pt/item/dark-souls-iii",
-      "store": "Nuuvem",
-      "originalPrice": 229.9,
-      "promoPrice": 99.99,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Clássico soulslike da FromSoftware com 56% OFF na Saideira da Black da Nuuvem (chave Steam).",
-      "image": "https://assets.nuuvem.com/image/upload/v1/products/5703b71ed277345658000059/sharing_images/ywyu7gl2rjeect22jljn.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601616000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-9",
-      "title": "DRAGON QUEST III HD-2D Remake",
-      "url": "https://www.nuuvem.com/br-pt/item/dragon-quest-iii-hd-2d-remake",
-      "store": "Nuuvem",
-      "originalPrice": 249.9,
-      "promoPrice": 124.95,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Reimaginação HD-2D do clássico JRPG da Square Enix com 50% OFF na Saideira da Black da Nuuvem (Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2701660/header.jpg?t=1796315445",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601615000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-10",
-      "title": "FINAL FANTASY XV Episode Ardyn Complete Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/final-fantasy-xv-episode-ardyn-complete-edition",
-      "store": "Nuuvem",
-      "originalPrice": 145.9,
-      "promoPrice": 43.77,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "FFXV Windows Edition + Episode Ardyn e todos os episódios extras com 70% OFF na Nuuvem (Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/637650/header.jpg?t=1775105127",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601614000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-11",
-      "title": "Lies of P",
-      "url": "https://www.nuuvem.com/br-pt/item/lies-of-p",
-      "store": "Nuuvem",
-      "originalPrice": 249.9,
-      "promoPrice": 99.9,
-      "coupon": "",
-      "tag": "Chave Steam • -60%",
-      "description": "Soulslike inspirado em Pinóquio com 60% OFF na Nuuvem (chave Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1627720/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601613000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-12",
-      "title": "Death's Door",
-      "url": "https://www.nuuvem.com/br-pt/item/deaths-door",
-      "store": "Nuuvem",
-      "originalPrice": 59.99,
-      "promoPrice": 11.99,
-      "coupon": "",
-      "tag": "Chave Steam • -80%",
-      "description": "Ação e aventura indie premiada da Devolver Digital com 80% OFF na Nuuvem (chave Steam).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/894020/header.jpg?t=1788311627",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601612000,
-      "category": "Indie",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-13",
-      "title": "Dragon Ball Sparking! Zero",
-      "url": "https://www.nuuvem.com/br-pt/item/dragon-ball-sparking-zero",
-      "store": "Nuuvem",
-      "originalPrice": 206.5,
-      "promoPrice": 119.9,
-      "coupon": "",
-      "tag": "Chave Steam • -41%",
-      "description": "Lutas 3D da série Budokai Tenkaichi com 41% OFF na Nuuvem (chave Steam).",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/6660c9d986c99e12636d4aed/banners/yc4cdzchrmpwemeemgtp.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601611000,
-      "category": "Luta",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-0712-14",
-      "title": "Horizon Chase 2",
-      "url": "https://www.nuuvem.com/br-pt/item/horizon-chase-2",
-      "store": "Nuuvem",
-      "originalPrice": 112.5,
-      "promoPrice": 45.0,
-      "coupon": "",
-      "tag": "Saideira da Black • Epic Games",
-      "description": "Corrida arcade brasileira com multiplayer e 60% OFF na Saideira da Black da Nuuvem (ativação Epic Games).",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/67b5fc0fd8d3256d9bf3fb72/banners/kfrlezo2pb39fpwhi3eh.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601610000,
-      "category": "Corrida",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-1",
-      "title": "Dying Light 2 Stay Human Reloaded Edition (PC Steam)",
-      "url": "https://www.instant-gaming.com/en/15968-buy-dying-light-2-stay-human-reloaded-edition-reloaded-edition-pc-game-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 371.26,
-      "promoPrice": 58.73,
-      "coupon": "",
-      "tag": "Chave Steam • -84%",
-      "description": "Edição Reloaded com jogo base e atualizações com 84% OFF na Instant Gaming (ref. 9,49 €).",
-      "image": "https://gaming-cdn.com/images/products/15968/380x218/15968-cover.jpg?v=1748347609",
-      "featured": true,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601609000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": true,
-      "eurRef": "9,49 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-2",
-      "title": "V Rising (PC Steam)",
-      "url": "https://www.instant-gaming.com/en/11030-buy-steam-v-rising-pc-game-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 216.52,
-      "promoPrice": 25.31,
-      "coupon": "",
-      "tag": "Chave Steam • -88%",
-      "description": "RPG de sobrevivência vampírico aclamado na Steam com 88% OFF na Instant Gaming (ref. 4,09 €).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1604030/be49834ab147ad22ba17005fb847c93917d18b97/header.jpg?t=1793181016",
-      "featured": true,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601608000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": true,
-      "eurRef": "4,09 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-3",
-      "title": "Alien: Isolation (PC & Mac Steam)",
-      "url": "https://www.instant-gaming.com/en/305-buy-alien-isolation-pc-mac-game-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 24.07,
-      "coupon": "",
-      "tag": "Chave Steam • -90%",
-      "description": "Survival horror clássico no universo Alien com 90% OFF na Instant Gaming (ref. 3,89 €).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601607000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": true,
-      "eurRef": "3,89 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-4",
-      "title": "Assetto Corsa (PC Steam)",
-      "url": "https://www.instant-gaming.com/pt/1263-comprar-assetto-corsa-pc-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 21.6,
-      "coupon": "",
-      "tag": "Chave Steam • -83%",
-      "description": "Simulador de corrida referência para PC com suporte a mods por 83% OFF na Instant Gaming (ref. 3,49 €).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/244210/header.jpg?t=1793288663",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601606000,
-      "category": "Corrida",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": true,
-      "eurRef": "3,49 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-5",
-      "title": "The Elder Scrolls V: Skyrim Special Edition (PC Steam)",
-      "url": "https://www.instant-gaming.com/en/1512-buy-the-elder-scrolls-v-skyrim-special-edition-special-edition-pc-game-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 247.48,
-      "promoPrice": 56.87,
-      "coupon": "",
-      "tag": "Chave Steam • -77%",
-      "description": "Edição remasterizada com expansões do RPG lendário da Bethesda com 77% OFF na Instant Gaming (ref. 9,19 €).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601605000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": true,
-      "eurRef": "9,19 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-6",
-      "title": "Human: Fall Flat (PC & Mac Steam)",
-      "url": "https://www.instant-gaming.com/es/1611-comprar-human-fall-flat-pc-mac-juego-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 6.13,
-      "coupon": "",
-      "tag": "Chave Steam • -95%",
-      "description": "Quebra-cabeças cooperativo super divertido com 95% OFF na Instant Gaming (ref. 0,99 €).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/477160/9258286b309480a3ce438c07cb51fadf3ea2f1d1/header_alt_assets_27.jpg?t=1793018738",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601604000,
-      "category": "Indie",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": true,
-      "eurRef": "0,99 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-7",
-      "title": "Ultrakill (PC Steam)",
-      "url": "https://www.instant-gaming.com/en/15729-buy-steam-ultrakill-pc-game-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 46.35,
-      "coupon": "",
-      "tag": "Chave Steam • -65%",
-      "description": "FPS retrô ultrarrápido com avaliações extremamente positivas na Steam e 65% OFF na Instant Gaming (ref. 7,49 €).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1229490/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601603000,
-      "category": "Indie",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": true,
-      "eurRef": "7,49 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-8",
-      "title": "SnowRunner (PC & Mac Steam)",
-      "url": "https://www.instant-gaming.com/en/8798-buy-snowrunner-pc-mac-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 62.44,
-      "coupon": "",
-      "tag": "Chave Steam • -66%",
-      "description": "Simulador off-road em terrenos extremos com 66% OFF na Instant Gaming (ref. 10,09 €).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601602000,
-      "category": "Simulação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": true,
-      "eurRef": "10,09 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-0712-9",
-      "title": "Cozy Marbles (PC Steam — América Latina)",
-      "url": "https://www.instant-gaming.com/br/23635-comprar-cozy-marbles-pc-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 61.87,
-      "promoPrice": 18.5,
-      "coupon": "",
-      "tag": "Chave Steam LATAM • -70%",
-      "description": "Jogo relaxante de construção de pistas de bolinhas com 70% OFF na Instant Gaming (ref. 2,99 €).",
-      "image": "https://gaming-cdn.com/images/products/23635/616x353/cozy-marbles-pc-steam-cover.jpg?v=1787297147",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1796601601000,
-      "category": "Indie",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": true,
-      "eurRef": "2,99 €",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-1",
-      "title": "FINAL FANTASY VII REMAKE INTERGRADE",
-      "url": "https://www.nuuvem.com/br-en/item/final-fantasy-vii-remake-intergrade",
-      "store": "Nuuvem",
-      "originalPrice": 174.9,
-      "promoPrice": 29.99,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Destaque da Saideira da Black na Nuuvem: 82% OFF com ativação oficial para PC via Steam.",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/68962ddf870a80f6b94eb2d1/banner/wyfwnnmnznvvju8wp08z.jpg",
-      "featured": false,
-      "active": false,
-      "clicks": 0,
-      "createdAt": 1764960000000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-2",
-      "title": "Kingdom Come: Deliverance II - Royal Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/kingdom-come-deliverance-2-royal-edition",
-      "store": "Nuuvem",
-      "originalPrice": 398.0,
-      "promoPrice": 109.99,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Edição Royal com jogo base, expansões e extras por 72% OFF na Saideira da Black da Nuuvem.",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/66d9bf2cdf0c64a8b1efa032/banners/x5avdmvhjy0c9fldapby.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764959900000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-3",
-      "title": "Monster Hunter Rise + Sunbreak",
-      "url": "https://www.nuuvem.com/br-pt/item/monster-hunter-rise-and-sunbreak",
-      "store": "Nuuvem",
-      "originalPrice": 259.0,
-      "promoPrice": 41.44,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Pacote completo com jogo base + expansão Sunbreak por 84% OFF na Saideira da Black da Nuuvem.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1446780/header.jpg?t=1792548454",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764959800000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-4",
-      "title": "DEVIL MAY CRY 5 + VERGIL",
-      "url": "https://www.nuuvem.com/br-pt/item/devil-may-cry-5-vergil",
-      "store": "Nuuvem",
-      "originalPrice": 129.0,
-      "promoPrice": 24.9,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Inclui Devil May Cry 5 e personagem jogável Vergil com 80% OFF na Saideira da Black.",
-      "image": "https://assets.nuuvem.com/image/upload/v1/products/61e1eaf7e07ed3001783b28f/sharing_images/kf4cqwyrpjrrlpr3olr5.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764959700000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-5",
-      "title": "Dying Light: Definitive 10th Anniversary Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/dying-light-definitive-10th-anniversary-edition",
-      "store": "Nuuvem",
-      "originalPrice": 124.99,
-      "promoPrice": 19.79,
-      "coupon": "",
-      "tag": "Saideira da Black • Abaixo de R$ 20",
-      "description": "Edição definitiva de 10º aniversário com expansão The Following e pacotes extras por 84% OFF.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/239140/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764959600000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-6",
-      "title": "Resident Evil 7 Gold Edition & Village Gold Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/resident-evil-7-gold-edition-and-village-gold-edition",
-      "store": "Nuuvem",
-      "originalPrice": 259.0,
-      "promoPrice": 85.46,
-      "coupon": "",
-      "tag": "Saideira da Black • Combo Steam",
-      "description": "Pacote com os dois jogos em edição Gold na mesma chave Steam por 67% OFF na Saideira da Black.",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/672a8bb724a46f59cea50b80/banners/qxhxtrk1psxzdvc5mxnt.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764959500000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-7",
-      "title": "DARK SOULS II: Scholar of the First Sin",
-      "url": "https://www.nuuvem.com/br-pt/item/dark-souls-ii-scholar-of-the-first-sin",
-      "store": "Nuuvem",
-      "originalPrice": 154.9,
-      "promoPrice": 68.9,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Edição completa de Dark Souls II pela Bandai Namco com 55% OFF na Saideira da Black.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/335300/header.jpg?t=1760721873",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764959400000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-8",
-      "title": "Life is Strange Remastered Collection",
-      "url": "https://www.nuuvem.com/br-en/item/life-is-strange-remastered-collection",
-      "store": "Nuuvem",
-      "originalPrice": 199.0,
-      "promoPrice": 37.9,
-      "coupon": "",
-      "tag": "Saideira da Black • Steam",
-      "description": "Inclui Life is Strange Remastered e Before the Storm Remastered com 80% OFF na Nuuvem.",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/62b0c1d788f11f001601423f/banners/zoewb8acjg3gjkbesude.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764959300000,
-      "category": "Aventura",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "nuu-sb-9",
-      "title": "Life is Strange Complete Season (Episodes 1-5)",
-      "url": "https://www.nuuvem.com/br-pt/item/life-is-strange-2-complete-season-episodes-1-5",
-      "store": "Nuuvem",
-      "originalPrice": 36.99,
-      "promoPrice": 5.54,
-      "coupon": "",
-      "tag": "Saideira da Black • Abaixo de R$ 10",
-      "description": "Temporada completa (episódios 1 a 5) com 85% OFF por apenas R$ 5,54 na Saideira da Black.",
-      "image": "https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/5b48ea5f2a1c6e6d41eaa18a/sharing_images/d40yjefrgdrroi4x1i4w.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764959200000,
-      "category": "Aventura",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-3",
-      "title": "Manor Lords (PC Steam — América Latina)",
-      "url": "https://www.instant-gaming.com/pt/16633-comprar-manor-lords-pc-jogo-steam-latin-america/",
-      "store": "Instant Gaming",
-      "originalPrice": 247.56,
-      "promoPrice": 45.36,
-      "coupon": "",
-      "tag": "Chave Steam LATAM • -82%",
-      "description": "Estratégia medieval e construção de cidades com 82% OFF na Instant Gaming (ref. 7,33 € — valor aprox. em BRL).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1363080/header.jpg?t=1795190328",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764948000000,
-      "category": "Estratégia",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": true,
-      "eurRef": "7,33 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-4",
-      "title": "Days Gone (PC Steam)",
-      "url": "https://www.instant-gaming.com/pt/6791-comprar-days-gone-pc-jogo-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 64.91,
-      "coupon": "",
-      "tag": "Chave Steam • -74%",
-      "description": "Aventura de sobrevivência em mundo aberto na Instant Gaming (ref. 10,49 €).",
-      "image": "https://gaming-cdn.com/images/products/6791/616x353/days-gone-pc-jogo-steam-cover.jpg?v=1707322271",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947900000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": true,
-      "eurRef": "10,49 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-5",
-      "title": "God of War: Ragnarök (PC Steam — América Latina)",
-      "url": "https://www.instant-gaming.com/en/17024-buy-god-of-war-ragnarok-pc-game-steam-latin-america/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 153.4,
-      "coupon": "",
-      "tag": "Chave Steam LATAM • Top 50",
-      "description": "Inclui DLC Valhalla gratuita. Destaque entre os mais vendidos da Instant Gaming (ref. 24,79 € — aprox. em BRL).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947800000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": true,
-      "eurRef": "24,79 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-6",
-      "title": "Horizon Zero Dawn Remastered (PC Steam — América Latina)",
-      "url": "https://www.instant-gaming.com/en/17919-buy-horizon-zero-dawn-remastered-pc-game-steam-latin-america/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 105.14,
-      "coupon": "",
-      "tag": "Chave Steam LATAM • Top 50",
-      "description": "Versão remasterizada para PC com gráficos atualizados no Top 50 da Instant Gaming (ref. 16,99 € — aprox. em BRL).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2561580/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947700000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": true,
-      "eurRef": "16,99 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-7",
-      "title": "Sackboy: Uma Grande Aventura (PC Steam)",
-      "url": "https://www.instant-gaming.com/br/9667-comprar-sackboy-uma-grande-aventura-pc-jogo-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 371.31,
-      "promoPrice": 105.14,
-      "coupon": "",
-      "tag": "Chave Steam • -72%",
-      "description": "Aventura em plataforma 3D solo ou co-op com 72% OFF na Instant Gaming (ref. 16,99 € — aprox. em BRL).",
-      "image": "https://gaming-cdn.com/images/products/9667/616x353/sackboy-uma-grande-aventura-pc-jogo-steam-cover.jpg?v=1742488181",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947600000,
-      "category": "Aventura",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": true,
-      "eurRef": "16,99 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-8",
-      "title": "Grand Theft Auto V Enhanced (PC Rockstar)",
-      "url": "https://www.instant-gaming.com/en/4211-buy-grand-theft-auto-v-enhanced-pc-rockstar/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 60.58,
-      "coupon": "",
-      "tag": "Rockstar Launcher • -67% na IG",
-      "description": "Edição aprimorada de GTA V + GTA Online com 67% OFF no Top 50 da Instant Gaming (ref. 9,79 € — aprox. em BRL).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947500000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": true,
-      "eurRef": "9,79 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-9",
-      "title": "Assetto Corsa Competizione (PC Steam)",
-      "url": "https://www.instant-gaming.com/en/3153-/",
-      "store": "Instant Gaming",
-      "originalPrice": 229.32,
-      "promoPrice": 24.07,
-      "coupon": "",
-      "tag": "Chave Steam • -90%",
-      "description": "Simulador oficial do GT World Challenge com 90% OFF na Instant Gaming (ref. 3,89 €).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/805550/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947400000,
-      "category": "Corrida",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": true,
-      "eurRef": "3,89 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-10",
-      "title": "Mad Max (PC & Mac Steam)",
-      "url": "https://www.instant-gaming.com/en/835-buy-mad-max-pc-mac-game-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 10.46,
-      "coupon": "",
-      "tag": "Chave Steam • -92% na IG",
-      "description": "Clássico de ação em mundo aberto com 92% OFF no Top 50 da Instant Gaming (ref. 1,69 € — aprox. em BRL).",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/234140/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947300000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": true,
-      "eurRef": "1,69 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-11",
-      "title": "Split Fiction (PC — EA App)",
-      "url": "https://www.instant-gaming.com/br/17864-comprar-split-fiction-pc-jogo-ea-app/",
-      "store": "Instant Gaming",
-      "originalPrice": 309.4,
-      "promoPrice": 233.23,
-      "coupon": "",
-      "tag": "EA App • Co-op -25%",
-      "description": "Aventura cooperativa dos criadores de It Takes Two com 25% OFF na Instant Gaming (ref. 37,69 € — aprox. em BRL).",
-      "image": "https://gaming-cdn.com/images/products/17864/616x353/split-fiction-pc-jogo-ea-app-cover.jpg?v=1741598146",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947200000,
-      "category": "Aventura",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": true,
-      "eurRef": "37,69 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-12",
-      "title": "Forza Horizon 5 Premium Edition (PC & Xbox)",
-      "url": "https://www.instant-gaming.com/en/9567-buy-forza-horizon-5-premium-edition-premium-edition-pc-xbox-one-xbox-series-x-s-game-microsoft-store/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 202.78,
-      "coupon": "",
-      "tag": "Microsoft Store • -66% na IG",
-      "description": "Edição Premium para PC, Xbox One e Xbox Series X|S com preço direto em reais na Instant Gaming.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947100000,
-      "category": "Corrida",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-13",
-      "title": "Minecraft: Java & Bedrock Ultimate Collection (PC)",
-      "url": "https://www.instant-gaming.com/en/22260-/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 160.78,
-      "coupon": "",
-      "tag": "Microsoft Store • -47% na IG",
-      "description": "Coleção Ultimate para PC na Microsoft Store com 47% OFF e entrega digital imediata em reais.",
-      "image": "https://gaming-cdn.com/images/products/22260/616x353/minecraft-java-and-bedrock-edition-ultimate-collection-pc-microsoft-store-cover.jpg?v=1775125794",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764947000000,
-      "category": "Aventura",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-14",
-      "title": "We Were Here Forever (PC Steam)",
-      "url": "https://www.instant-gaming.com/br/11021-comprar-we-were-here-forever-pc-jogo-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 111.43,
-      "promoPrice": 22.22,
-      "coupon": "",
-      "tag": "Chave Steam • Co-op -80%",
-      "description": "Aventura cooperativa de quebra-cabeças na Seleção Black Friday da Instant Gaming (ref. 3,59 € — aprox. em BRL).",
-      "image": "https://gaming-cdn.com/images/products/11021/orig/we-were-here-forever-pc-jogo-steam-cover.jpg?v=1733910396",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764946900000,
-      "category": "Indie",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": true,
-      "eurRef": "3,59 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-15",
-      "title": "Dead Island 2 - Expansion Pass (PC Steam)",
-      "url": "https://www.instant-gaming.com/br/18011-comprar-dead-island-2-expansion-pass-pc-jogo-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 99.02,
-      "promoPrice": 10.46,
-      "coupon": "",
-      "tag": "DLC Steam • -89%",
-      "description": "Passe de expansões de Dead Island 2 para PC via Steam com 89% OFF (ref. 1,69 € — aprox. em BRL).",
-      "image": "https://gaming-cdn.com/images/products/18011/616x353/dead-island-2-expansion-pass-pc-jogo-steam-cover.jpg?v=1732034545",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764946800000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": true,
-      "eurRef": "1,69 €",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-16",
-      "title": "Medal of Honor (PC — EA App)",
-      "url": "https://www.instant-gaming.com/br/16852-comprar-medal-of-honor-pc-jogo-ea-app/",
-      "store": "Instant Gaming",
-      "originalPrice": 59.0,
-      "promoPrice": 40.61,
-      "coupon": "",
-      "tag": "EA App • -31%",
-      "description": "Clássico FPS de ação em estoque na Instant Gaming com preço direto em reais e envio imediato.",
-      "image": "https://gaming-cdn.com/images/products/16852/orig/medal-of-honor-pc-jogo-ea-app-cover.jpg?v=1718876468",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764946700000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-17",
-      "title": "EA Sports FC 27 (PC — EA App)",
-      "url": "https://www.instant-gaming.com/br/l/EASportsFC27",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 310.37,
-      "coupon": "",
-      "tag": "EA App • Entrega Imediata",
-      "description": "Edição de PC para EA App disponível em reais na Instant Gaming com desconto sobre o preço cheio.",
-      "image": "https://gaming-cdn.com/images/products/21656/380x218/ea-sports-fc-27-pc-ea-app-cover.jpg?v=1793898000",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764946600000,
-      "category": "Esporte",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-18",
-      "title": "Sacred Gold (PC Steam)",
-      "url": "https://www.instant-gaming.com/en/5308-buy-sacred-gold-pc-game-steam/",
-      "store": "Instant Gaming",
-      "originalPrice": 57.02,
-      "promoPrice": 7.41,
-      "coupon": "",
-      "tag": "Chave Steam • Abaixo de R$ 10",
-      "description": "RPG de ação clássico com 87% OFF na Instant Gaming (ref. US$ 1,30 — aprox. em BRL).",
-      "image": "https://gaming-cdn.com/images/products/5308/616x353/sacred-gold-pc-game-steam-cover.jpg?v=1710771311",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764946500000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": true,
-      "eurRef": "US$ 1,30",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-1",
-      "title": "Diplomacy is Not an Option: Fog of War (PC Steam)",
-      "url": "https://www.instant-gaming.com/pt/pc/generos/indies/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 44.65,
-      "coupon": "",
-      "tag": "Chave Steam • Entrega Imediata",
-      "description": "Oferta na Instant Gaming em reais com ativação para PC via Steam e entrega instantânea da key.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1272320/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764845000000,
-      "category": "Estratégia",
-      "expiresAt": "",
-      "checkedAt": "2026-12-05",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "ig-2",
-      "title": "Final Fantasy Resonance — Pré-venda PC (Steam)",
-      "url": "https://www.instant-gaming.com/pt/pc/steam/pre-reservas/",
-      "store": "Instant Gaming",
-      "originalPrice": 0,
-      "promoPrice": 244.37,
-      "coupon": "",
-      "tag": "Pré-venda Steam • -21%",
-      "description": "Pré-venda de Final Fantasy Resonance para PC (Steam) na Instant Gaming (ref. 39,49 €).",
-      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3259780/710da43babb2043f9f6ad0e50023e31167d94708/header.jpg?t=1796385715",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764844000000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": true,
-      "eurRef": "39,49 €",
-      "groupKey": ""
-    },
-    {
-      "id": "game-1",
-      "title": "FINAL FANTASY VII REBIRTH Digital Deluxe Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/final-fantasy-vii-rebirth-digital-deluxe-edition",
-      "store": "Nuuvem",
-      "originalPrice": 309.9,
-      "promoPrice": 46.48,
-      "coupon": "",
-      "tag": "Chave Steam • -85%",
-      "description": "Edição Digital Deluxe com livro de arte, trilha sonora e matérias extras no Mega Saldão da Nuuvem.",
-      "image": "https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/6893bb154524f0edee4eaf1b/sharing_images/aztrpbdwbucd6xxlzgnz.jpg",
-      "featured": true,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764860000000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-2",
-      "title": "Hogwarts Legacy - Deluxe Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/hogwarts-legacy-deluxe-edition",
-      "store": "Nuuvem",
-      "originalPrice": 299.99,
-      "promoPrice": 26.0,
-      "coupon": "",
-      "tag": "Chave Steam • -91%",
-      "description": "Inclui jogo base, montaria Testrálio e pacote Artes das Trevas com 91% OFF na Nuuvem.",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/6307dd93ba5b7c0014a7502e/banners/jacjyy6j14rfyik2bbix.jpg",
-      "featured": false,
-      "active": false,
-      "clicks": 0,
-      "createdAt": 1764859000000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-3",
-      "title": "Black Myth: Wukong",
-      "url": "https://www.nuuvem.com/br-pt/item/black-myth-wukong",
-      "store": "Nuuvem",
-      "originalPrice": 229.99,
-      "promoPrice": 160.0,
-      "coupon": "",
-      "tag": "Chave Steam • Destaque",
-      "description": "RPG de ação inspirado na mitologia chinesa em oferta no Mega Saldão da Nuuvem para Steam.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764858000000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-4",
-      "title": "The Last of Us - Part I",
-      "url": "https://www.nuuvem.com/br-pt/item/the-last-of-us-part-1",
-      "store": "Nuuvem",
-      "originalPrice": 249.9,
-      "promoPrice": 99.99,
-      "coupon": "",
-      "tag": "Chave Steam • -59%",
-      "description": "Campanha completa + capítulo Left Behind com 59% de desconto na Flash Sale da Nuuvem.",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/63f7b88490676f0015444536/banners/brawxxn58my0ilwkxkic.jpg",
-      "featured": false,
-      "active": false,
-      "clicks": 0,
-      "createdAt": 1764857000000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-5",
-      "title": "Marvel's Spider-Man Remastered",
-      "url": "https://www.nuuvem.com/br-en/item/marvels-spider-man-remastered",
-      "store": "Nuuvem",
-      "originalPrice": 249.9,
-      "promoPrice": 84.97,
-      "coupon": "",
-      "tag": "Chave Steam • -65%",
-      "description": "Inclui a história principal + os 3 capítulos extras de A Cidade Que Nunca Dorme com 65% OFF.",
-      "image": "https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/62f3bad36e6ea9747680d06a/sharing_images/um9nv6paobzlgmukswpq.jpg",
-      "featured": false,
-      "active": false,
-      "clicks": 0,
-      "createdAt": 1764856000000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-6",
-      "title": "Ghost of Tsushima Director's Cut",
-      "url": "https://www.nuuvem.com/br-en/item/ghost-of-tsushima-directors-cut",
-      "store": "Nuuvem",
-      "originalPrice": 249.9,
-      "promoPrice": 119.9,
-      "coupon": "",
-      "tag": "Chave Steam • -52%",
-      "description": "Versão completa para PC com expansão Ilha Iki e modo cooperativo Lendas em promoção na Nuuvem.",
-      "image": "https://i.ytimg.com/vi/05n0kQZCB6I/sddefault.jpg",
-      "featured": false,
-      "active": false,
-      "clicks": 0,
-      "createdAt": 1764855000000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-7",
-      "title": "Alan Wake 2 Deluxe Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/alan-wake-2-deluxe-edition",
-      "store": "Nuuvem",
-      "originalPrice": 315.0,
-      "promoPrice": 77.93,
-      "coupon": "",
-      "tag": "Epic Games • -75%",
-      "description": "Edição Deluxe com expansões Night Springs e Casa do Lago com 75% de desconto na Nuuvem.",
-      "image": "https://cdn2.unrealengine.com/egs-alanwake2-remedyentertainment-g1c-00-1920x1080-cc2e0448df74.jpg?resize=1&w=1280&h=720&quality=medium",
-      "featured": false,
-      "active": false,
-      "clicks": 0,
-      "createdAt": 1764854000000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-8",
-      "title": "Resident Evil 4 Gold Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/resident-evil-4-remake-gold-edition",
-      "store": "Nuuvem",
-      "originalPrice": 219.0,
-      "promoPrice": 65.7,
-      "coupon": "",
-      "tag": "Chave Steam • Separate Ways",
-      "description": "Versão Gold Edition com jogo base, DLC Separate Ways e pacote extra com 70% de desconto.",
-      "image": "https://assets.nuuvem.com/image/upload/v1/products/635951f2bdc65c2b68ecb095/sharing_images/v3vemyhdxidsrbhwqlw7.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764853000000,
-      "category": "Terror",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-9",
-      "title": "Mortal Kombat 1 Definitive Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/mortal-kombat-1-definitive-edition",
-      "store": "Nuuvem",
-      "originalPrice": 299.99,
-      "promoPrice": 48.92,
-      "coupon": "",
-      "tag": "Saideira da Black • -83%",
-      "description": "Edição Definitiva com expansão Reina o Kaos e Pacotes de Kombate com 83% OFF na Nuuvem.",
-      "image": "https://assets.nuuvem.com/image/upload/v1/products/646686699af000001520ca83/sharing_images/fdksx22x69lqyvy3s8lc.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764852000000,
-      "category": "Luta",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-10",
-      "title": "NieR: Automata Game of the YoRHa Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/nier-automata-game-of-the-yorha-edition",
-      "store": "Nuuvem",
-      "originalPrice": 107.0,
-      "promoPrice": 40.9,
-      "coupon": "",
-      "tag": "Chave Steam • -61%",
-      "description": "Aclamado RPG de ação da PlatinumGames e Square Enix com DLC incluída por 61% OFF.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764851000000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-11",
-      "title": "Monster Hunter World: Iceborne Master Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/monster-hunter-world-iceborne-master-edition",
-      "store": "Nuuvem",
-      "originalPrice": 258.0,
-      "promoPrice": 34.9,
-      "coupon": "",
-      "tag": "Chave Steam • -86%",
-      "description": "Jogo base + expansão Iceborne com 86% de desconto na Nuuvem para ativação na Steam.",
-      "image": "https://assets.nuuvem.com/image/upload/t_banner_big/v1/products/5e1df343e8d4f2477e7b4029/banners/kpudqwqnoryjf17olsvs.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764850000000,
-      "category": "RPG",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-12",
-      "title": "Batman Arkham Collection",
-      "url": "https://www.nuuvem.com/br-pt/item/batman-arkham-collection",
-      "store": "Nuuvem",
-      "originalPrice": 279.99,
-      "promoPrice": 24.49,
-      "coupon": "",
-      "tag": "Chave Steam • Trilogia -91%",
-      "description": "Trilogia completa da Rocksteady com 91% OFF na Nuuvem. Chave oficial para PC na Steam.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/208650/header.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764849000000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-09",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-13",
-      "title": "BioShock: The Collection",
-      "url": "https://www.nuuvem.com/br-pt/item/bioshock-the-collection",
-      "store": "Nuuvem",
-      "originalPrice": 119.0,
-      "promoPrice": 19.9,
-      "coupon": "",
-      "tag": "Chave Steam • Abaixo de R$ 20",
-      "description": "BioShock 1 & 2 Remastered + BioShock Infinite com todas as DLCs por menos de R$ 20.",
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/409710/capsule_616x353.jpg",
-      "featured": false,
-      "active": false,
-      "clicks": 0,
-      "createdAt": 1764848000000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-14",
-      "title": "Middle-earth: Shadow of War Definitive Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/middle-earth-shadow-of-war-definitive-edition",
-      "store": "Nuuvem",
-      "originalPrice": 279.99,
-      "promoPrice": 12.49,
-      "coupon": "",
-      "tag": "Chave Steam • -95% OFF",
-      "description": "Maior desconto do saldão: 95% OFF com todas as expansões de história e Tribos Nêmesis.",
-      "image": "https://assets.nuuvem.com/image/upload/v1/products/5b841542881024053e889691/sharing_images/qe3xtnc9x0cwz7aoclq4.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764847000000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    },
-    {
-      "id": "game-15",
-      "title": "Sleeping Dogs Definitive Edition",
-      "url": "https://www.nuuvem.com/br-pt/item/sleeping-dogs-definitive-edition",
-      "store": "Nuuvem",
-      "originalPrice": 55.99,
-      "promoPrice": 8.39,
-      "coupon": "",
-      "tag": "Chave Steam • Abaixo de R$ 10",
-      "description": "Clássico de ação em mundo aberto em Hong Kong com todas as DLCs por apenas R$ 8,39.",
-      "image": "https://assets.nuuvem.com/image/upload/t_product_sharing_banner/v1/products/557dbbb669702d0a9cccaf00/sharing_images/vp6nyyuiap193yjjvrun.jpg",
-      "featured": false,
-      "active": true,
-      "clicks": 0,
-      "createdAt": 1764846000000,
-      "category": "Ação",
-      "expiresAt": "",
-      "checkedAt": "2026-12-07",
-      "approxPrice": false,
-      "eurRef": "",
-      "groupKey": ""
-    }
-  ]
-};
+    const INITIAL_DATA = {"brand": {"name": "Central Key", "badge": "Promoções de hoje • 09/12", "headline": "As melhores promoções de jogos e keys digitais em um só lugar", "subtitle": "Curadoria diária de descontos na Nuuvem, Instant Gaming e Steam. Chaves oficiais verificadas com descontos de até 95% OFF.", "nuuvemParams": "", "instantGamingParams": "igr=Mobgamer", "theme": "violet", "siteUrl": "https://centralkey.jsvpromo.workers.dev", "channelUrl": "", "channelPlatform": "Telegram", "channelLabel": "Entrar no Canal de Ofertas", "customStores": [], "rakutenId": "YgqQYGSf3HM", "rakutenNuuvemMid": "46796", "newsletterAccessKey": "", "contactEmail": ""}, "offers": []};
     // EMBEDDED_INITIAL_DATA_END
 
     // =========================================================================
-    // CHAVES DE ARMAZENAMENTO (separadas entre visitante e modo admin)
+    // CHAVES DE ARMAZENAMENTO DO VISITANTE (favoritos, canal e cookies)
     // =========================================================================
-    const STORAGE_KEY = "mercadao_vini_v14_admin";       // Rascunho do Admin (visitante comum NÃO lê)
-    const LEGACY_STORAGE_KEY = "mercadao_vini_v13";      // Chave antiga para migração opcional
-    const LOCAL_CLICKS_KEY = "mercadao_vini_local_clicks_v1"; // Cliques locais só no modo admin
-    const ADMIN_SESSION_KEY = "mercadao_vini_admin_session";  // Mantém modo admin na aba atual
-    const FAV_KEY = "loot_pro_favs_v8";                  // Jogos salvos pelo visitante (só IDs)
-    const CHANNEL_DISMISS_KEY = "mercadao_vini_ch_hide"; // Ocultar botão flutuante na sessão
+    const FAV_KEY = "loot_pro_favs_v8";
+    const CHANNEL_DISMISS_KEY = "central_key_ch_hide";
+    const COOKIE_CONSENT_KEY = "ck_cookie_consent_v1";
 
     const BASE_STORES = ["Nuuvem", "Instant Gaming", "Steam", "Outra"];
 
@@ -2588,29 +507,11 @@
       "Outra": "from-violet-950 via-slate-900 to-slate-950"
     };
 
-    // Verifica se a URL abriu em modo admin (#admin ou ?admin=1) ou já estava ativa na aba
-    function checkIsAdminMode() {
-      const hash = (window.location.hash || "").toLowerCase();
-      const search = (window.location.search || "").toLowerCase();
-      if (hash === "#admin" || search.includes("admin=1")) {
-        try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (e) {}
-        return true;
-      }
-      try {
-        return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
-      } catch (e) {
-        return false;
-      }
-    }
-
-    let isAdminMode = checkIsAdminMode();
-    let localClicks = loadLocalClicks();
-    let state = loadState();
+    let state = null;
     let favorites = loadFavorites();
     let activeShareOfferId = null;
-    let adminSearchQuery = "";
+    let lastFocusedBeforeModal = null;
     let activeMainTab = "vitrine";
-    let pendingConfirmCallback = null;
 
     let filters = {
       search: "",
@@ -2679,53 +580,11 @@
       return { brand: b, offers };
     }
 
-    // Visitante comum SEMPRE vê INITIAL_DATA publicado; rascunho local só vale no modo admin
     function loadState() {
-      if (isAdminMode) {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && parsed.brand && Array.isArray(parsed.offers)) {
-              return normalizeState(parsed);
-            }
-          }
-        } catch (e) {}
-      }
       return normalizeState(INITIAL_DATA);
     }
 
-    // Só grava no localStorage quando estiver no modo admin
-    function saveState() {
-      if (!isAdminMode) return;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast("Aviso: limite de armazenamento local atingido.", "error");
-      }
-    }
-
-    function loadLocalClicks() {
-      try {
-        const raw = localStorage.getItem(LOCAL_CLICKS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") return parsed;
-        }
-      } catch (e) {}
-      return {};
-    }
-
-    function saveLocalClicks() {
-      if (!isAdminMode) return;
-      try {
-        localStorage.setItem(LOCAL_CLICKS_KEY, JSON.stringify(localClicks));
-      } catch (e) {}
-    }
-
-    function getLocalClickCount(offer) {
-      return (Number(offer.clicks) || 0) + (Number(localClicks[offer.id]) || 0);
-    }
+    state = loadState();
 
     function loadFavorites() {
       try {
@@ -2841,7 +700,7 @@
       return /(deluxe|gold|definitive|complete|ultimate|royal|master|remastered|collection|anniversary|reloaded)/i.test(hay);
     }
 
-    // Lista de lojas disponíveis (padrão + cadastradas pelo usuário no Admin)
+    // Lista de lojas disponíveis (padrão + configuradas)
     function getAllStoreNames() {
       const custom = (state && state.brand && Array.isArray(state.brand.customStores))
         ? state.brand.customStores.map((s) => s.name)
@@ -2870,6 +729,7 @@
     }
 
     // Aplica APENAS os parâmetros oficiais de afiliado configurados pelo usuário (sem UTMs extras!)
+    // IMPORTANTE: mantenha a lógica de detecção de domínio de safeUrl() idêntica à do build.mjs
     function safeUrl(url) {
       const trimmed = String(url || "").trim();
       if (!/^https?:\/\//i.test(trimmed)) return "https://";
@@ -2995,89 +855,59 @@
       }
     }
 
-    function openConfirmModal(title, message, onConfirm) {
-      document.getElementById("confirmTitle").textContent = title;
-      document.getElementById("confirmMessage").textContent = message;
-      pendingConfirmCallback = onConfirm;
-      const modal = document.getElementById("confirmModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeConfirmModal() {
-      const modal = document.getElementById("confirmModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      pendingConfirmCallback = null;
-    }
-
     function openShareModal(offer) {
+      lastFocusedBeforeModal = document.activeElement;
       activeShareOfferId = offer.id;
+      const outUrl = safeUrl(offer.url);
+      const directUrl = getDirectOfferUrl(offer.id);
       const disc = calcDiscount(offer.originalPrice, offer.promoPrice);
       const priceText = formatBRL(offer.promoPrice, offer.approxPrice);
-      const shareText = buildPostText(offer, false);
-      const directUrl = getDirectOfferUrl(offer.id);
-      const storeUrl = safeUrl(offer.url);
-      const tgText = `🎮 ${offer.title} (${offer.store}) por ${priceText}${disc > 0 ? ` (-${disc}% OFF)` : ""}${offer.coupon ? ` • Cupom: ${offer.coupon}` : ""}`;
+      const text = buildPostText(offer, false);
 
       document.getElementById("shareModalTitle").textContent = offer.title;
       document.getElementById("shareModalPrice").textContent = `${offer.store} • ${priceText}${disc > 0 ? ` (-${disc}%)` : ""}`;
-      document.getElementById("shareWhatsappBtn").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-      document.getElementById("shareTelegramBtn").href = `https://t.me/share/url?url=${encodeURIComponent(storeUrl)}&text=${encodeURIComponent(tgText)}`;
+      document.getElementById("shareWhatsappBtn").href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      document.getElementById("shareTelegramBtn").href = `https://t.me/share/url?url=${encodeURIComponent(outUrl)}&text=${encodeURIComponent(text)}`;
       document.getElementById("shareCopyDirectBtn").dataset.url = directUrl;
 
       const modal = document.getElementById("shareModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      const panel = document.getElementById("shareModalPanel");
+      if (panel) panel.focus();
       if (window.lucide) window.lucide.createIcons();
     }
 
     function closeShareModal() {
       const modal = document.getElementById("shareModal");
+      if (modal.classList.contains("hidden")) return;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       activeShareOfferId = null;
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+        lastFocusedBeforeModal.focus();
+        lastFocusedBeforeModal = null;
+      }
     }
 
     // =========================================================================
     // RASTREAMENTO GTM / GA4 (evento offer_click com loja, preço e % desconto)
     // =========================================================================
     function trackOfferClick(offer) {
-      const disc = calcDiscount(offer.originalPrice, offer.promoPrice);
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: "offer_click",
         offer_id: offer.id,
         offer_title: offer.title,
         store: offer.store,
-        offer_store: offer.store,
-        offer_price: Number(offer.promoPrice) || 0,
-        offer_original_price: Number(offer.originalPrice) || 0,
-        offer_discount_pct: disc,
-        offer_category: offer.category || "Outro",
-        offer_url: safeUrl(offer.url)
+        price: Number(offer.promoPrice || 0),
+        discount: calcDiscount(offer.originalPrice, offer.promoPrice)
       });
-
-      // Cliques locais são salvos SOMENTE no modo admin, sem gravar ofertas no navegador do visitante
-      if (isAdminMode) {
-        localClicks[offer.id] = (Number(localClicks[offer.id]) || 0) + 1;
-        saveLocalClicks();
-        renderAdminList();
-      }
     }
 
     // =========================================================================
     // RENDERIZAÇÃO DA INTERFACE
     // =========================================================================
-    function syncAdminVisibility() {
-      document.getElementById("btnOpenAdmin").classList.toggle("hidden", !isAdminMode);
-      document.getElementById("adminModeBar").classList.toggle("hidden", !isAdminMode);
-      try {
-        const hasLegacy = isAdminMode && Boolean(localStorage.getItem(LEGACY_STORAGE_KEY));
-        document.getElementById("legacyMigrationBox").classList.toggle("hidden", !hasLegacy);
-      } catch (e) {}
-    }
-
     function applyTheme() {
       const theme = state.brand.theme || "violet";
       if (theme === "violet") {
@@ -3103,32 +933,6 @@
       filterEl.innerHTML = `<option value="all">Todas as lojas</option>` +
         stores.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
       filterEl.value = stores.includes(currentFilter) ? currentFilter : "all";
-
-      const fieldEl = document.getElementById("fieldStore");
-      const prevVal = fieldEl.value || "Nuuvem";
-      fieldEl.innerHTML = stores.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
-      fieldEl.value = stores.includes(prevVal) ? prevVal : "Nuuvem";
-    }
-
-    function renderCustomStoresAdmin() {
-      const list = document.getElementById("customStoresList");
-      const stores = state.brand.customStores || [];
-      if (stores.length === 0) {
-        list.innerHTML = `<p class="text-[11px] text-slate-500">Nenhuma loja extra cadastrada ainda.</p>`;
-        return;
-      }
-      list.innerHTML = stores.map((s, idx) => `
-        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs">
-          <div class="min-w-0 truncate">
-            <strong class="text-white">${escapeHtml(s.name)}</strong>
-            <span class="text-slate-400"> (${escapeHtml(s.domain)})</span>
-            ${s.params ? `<span class="text-emerald-300 font-mono ml-1">?${escapeHtml(s.params)}</span>` : ""}
-          </div>
-          <button type="button" data-action="remove-custom-store" data-index="${idx}" class="text-rose-400 hover:text-rose-300 text-xs font-semibold shrink-0">
-            Remover
-          </button>
-        </div>
-      `).join("");
     }
 
     function renderBrand() {
@@ -3140,19 +944,12 @@
       document.getElementById("heroTitle").textContent = b.headline;
       document.getElementById("heroSubtitle").textContent = b.subtitle;
 
-      document.getElementById("brandNameInput").value = b.name || "";
-      document.getElementById("brandBadgeInput").value = b.badge || "";
-      document.getElementById("brandHeadlineInput").value = b.headline || "";
-      document.getElementById("brandSubtitleInput").value = b.subtitle || "";
-      document.getElementById("brandSiteUrlInput").value = b.siteUrl || "";
-      document.getElementById("brandNuuvemParamsInput").value = b.nuuvemParams || "";
-      document.getElementById("brandInstantParamsInput").value = b.instantGamingParams || "";
-      document.getElementById("brandChannelPlatformInput").value = b.channelPlatform || "Telegram";
-      document.getElementById("brandChannelLabelInput").value = b.channelLabel || "Entrar no Canal de Ofertas";
-      document.getElementById("brandChannelUrlInput").value = b.channelUrl || "";
+      const nlSec = document.getElementById("newsletterSection");
+      if (nlSec) {
+        nlSec.classList.toggle("hidden", !String(b.newsletterAccessKey || "").trim());
+      }
 
       renderStoreSelects();
-      renderCustomStoresAdmin();
       renderChannelElements();
       applyTheme();
     }
@@ -3193,19 +990,7 @@
         floatText.textContent = label;
         floatWrap.classList.toggle("hidden", dismissed);
         floatWrap.classList.toggle("flex", !dismissed);
-      } else if (isAdminMode) {
-        // No modo admin, mostra lembrete amigável para colar o link (invisível para visitantes)
-        bannerSec.classList.remove("hidden");
-        bannerInner.innerHTML = `
-          <div class="text-xs text-slate-300">
-            <strong class="text-emerald-300">Canal de ofertas ainda sem link</strong> (oculto para visitantes). Cole o link do WhatsApp, Telegram ou Discord em <em>Marca & Afiliados</em>.
-          </div>
-          <button type="button" data-action="open-brand-tab" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 text-xs font-semibold shrink-0 transition">
-            Configurar link
-          </button>
-        `;
-        floatWrap.classList.add("hidden");
-        floatWrap.classList.remove("flex");
+
       } else {
         bannerSec.classList.add("hidden");
         floatWrap.classList.add("hidden");
@@ -3633,68 +1418,6 @@
       if (someJustExpired) renderAll();
     }
 
-    function renderAdminList() {
-      const listEl = document.getElementById("adminOffersList");
-      const totalClicks = state.offers.reduce((sum, o) => sum + getLocalClickCount(o), 0);
-      const activeCount = getLiveActiveOffers().length;
-      document.getElementById("adminTotalCount").textContent = String(state.offers.length);
-      document.getElementById("adminActiveCount").textContent = String(activeCount);
-      document.getElementById("adminTotalClicks").textContent = String(totalClicks);
-
-      const q = adminSearchQuery.trim().toLowerCase();
-      const visible = q
-        ? state.offers.filter((o) => `${o.title} ${o.store} ${o.category || ""} ${o.groupKey || ""}`.toLowerCase().includes(q))
-        : state.offers;
-
-      if (visible.length === 0) {
-        listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8 bg-slate-900 rounded-2xl border border-dashed border-slate-700">Nenhum jogo encontrado.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = visible.map((o) => {
-        const disc = calcDiscount(o.originalPrice, o.promoPrice);
-        const expired = isOfferExpired(o);
-        const clicks = getLocalClickCount(o);
-        return `
-          <div class="p-3.5 rounded-2xl border border-slate-800 bg-slate-900/90 flex flex-col gap-2.5 ${!o.active || expired ? "opacity-65" : ""}">
-            <div class="min-w-0 space-y-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-200">${escapeHtml(o.store)}</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-800/70 text-slate-400">${escapeHtml(o.category || "Outro")}</span>
-                ${o.featured ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300">Destaque</span>` : ""}
-                ${!o.active ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-700 text-slate-300">Pausado</span>` : ""}
-                ${expired ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300">Vencida</span>` : ""}
-                ${o.groupKey ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300">grupo:${escapeHtml(o.groupKey)}</span>` : ""}
-                <span class="text-[11px] text-slate-500">${clicks} cliques locais</span>
-              </div>
-              <p class="text-sm font-bold text-white truncate">${escapeHtml(o.title)}</p>
-              <div class="flex items-center gap-2 text-xs">
-                <span class="font-bold text-emerald-400">${formatBRL(o.promoPrice, o.approxPrice)}</span>
-                ${disc > 0 ? `<span class="text-slate-500 line-through">${formatBRL(o.originalPrice)}</span><span class="text-emerald-400 font-semibold">-${disc}%</span>` : ""}
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" data-action="copy-post" data-id="${escapeHtml(o.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 transition">
-                Copiar post
-              </button>
-              <button type="button" data-action="edit-offer" data-id="${escapeHtml(o.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-                Editar
-              </button>
-              <button type="button" data-action="duplicate-offer" data-id="${escapeHtml(o.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
-                Duplicar
-              </button>
-              <button type="button" data-action="toggle-active" data-id="${escapeHtml(o.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 transition">
-                ${o.active ? "Pausar" : "Ativar"}
-              </button>
-              <button type="button" data-action="delete-offer" data-id="${escapeHtml(o.id)}" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 transition ml-auto" title="Excluir">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
     function renderSearchTabUI() {
       const isSearch = activeMainTab === "pesquisar";
       document.getElementById("searchTabPanel").classList.toggle("hidden", !isSearch);
@@ -3727,35 +1450,22 @@
     }
 
     function renderAll() {
-      syncAdminVisibility();
       renderBrand();
       renderStats();
       renderCategoryChips();
       renderFlashDeal();
       renderSearchTabUI();
       renderOffersGrid();
-      if (isAdminMode) renderAdminList();
       if (window.lucide && typeof window.lucide.createIcons === "function") {
         window.lucide.createIcons();
       }
     }
 
     // =========================================================================
-    // NAVEGAÇÃO POR HASH (#admin e #oferta-ID)
+    // NAVEGAÇÃO POR HASH (#oferta-ID)
     // =========================================================================
     function handleHashRoute(initial = false) {
       const hash = window.location.hash || "";
-      if (hash.toLowerCase() === "#admin") {
-        if (!isAdminMode) {
-          isAdminMode = true;
-          try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (e) {}
-          state = loadState();
-          renderAll();
-        }
-        openAdmin("offers");
-        return;
-      }
-
       if (hash.startsWith("#oferta-")) {
         const targetId = decodeURIComponent(hash.slice("#oferta-".length));
         const offer = state.offers.find((o) => o.id === targetId);
@@ -3808,236 +1518,27 @@
     }
 
     // =========================================================================
-    // PAINEL ADMIN (ABAS, FORMULÁRIO, EXPORT HTML + JSON-LD)
+    // CONSENTIMENTO DE COOKIES (LGPD / GOOGLE CONSENT MODE V2)
     // =========================================================================
-    function switchAdminTab(tab) {
-      document.getElementById("tabOffers").classList.toggle("hidden", tab !== "offers");
-      document.getElementById("tabForm").classList.toggle("hidden", tab !== "form");
-      document.getElementById("tabBrand").classList.toggle("hidden", tab !== "brand");
-      document.getElementById("tabPublish").classList.toggle("hidden", tab !== "publish");
-
-      document.querySelectorAll(".admin-tab").forEach((btn) => {
-        const active = btn.dataset.adminTab === tab;
-        btn.classList.toggle("border-violet-500", active);
-        btn.classList.toggle("text-violet-300", active);
-        btn.classList.toggle("border-transparent", !active);
-        btn.classList.toggle("text-slate-400", !active);
-      });
-    }
-
-    function openAdmin(tab = "offers") {
-      document.getElementById("adminModal").classList.remove("hidden");
-      switchAdminTab(tab);
-      renderAdminList();
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    function closeAdmin() {
-      document.getElementById("adminModal").classList.add("hidden");
-    }
-
-    function updateDiscountPreview() {
-      const disc = calcDiscount(
-        document.getElementById("fieldOriginalPrice").value,
-        document.getElementById("fieldPromoPrice").value
-      );
-      const el = document.getElementById("discountPreview");
-      el.textContent = disc > 0 ? `${disc}% OFF` : "Sem desconto";
-      el.className = `w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border ${
-        disc > 0 ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40" : "bg-slate-900 text-slate-400 border-slate-700"
-      }`;
-    }
-
-    function resetOfferForm() {
-      document.getElementById("offerForm").reset();
-      document.getElementById("fieldId").value = "";
-      document.getElementById("fieldActive").checked = true;
-      document.getElementById("fieldCategory").value = "Ação";
-      document.getElementById("fieldCheckedAt").value = new Date().toISOString().slice(0, 10);
-      document.getElementById("formHeading").textContent = "Cadastrar Nova Promoção";
-      document.getElementById("btnCancelEdit").classList.add("hidden");
-      document.getElementById("imageUploadStatus").textContent = "Opcional.";
-      document.getElementById("urlDetectHint").textContent = "Os parâmetros de afiliado são aplicados automaticamente por safeUrl().";
-      updateDiscountPreview();
-    }
-
-    function populateOfferForm(offer, asDuplicate = false) {
-      renderStoreSelects();
-      document.getElementById("fieldId").value = asDuplicate ? "" : offer.id;
-      document.getElementById("fieldTitle").value = asDuplicate ? `${offer.title || ""} (cópia)` : (offer.title || "");
-      document.getElementById("fieldUrl").value = offer.url || "";
-      document.getElementById("fieldStore").value = offer.store || "Nuuvem";
-      document.getElementById("fieldCategory").value = offer.category || "Outro";
-      document.getElementById("fieldOriginalPrice").value = offer.originalPrice || "";
-      document.getElementById("fieldPromoPrice").value = offer.promoPrice || "";
-      document.getElementById("fieldApproxPrice").checked = Boolean(offer.approxPrice);
-      document.getElementById("fieldEurRef").value = offer.eurRef || "";
-      document.getElementById("fieldExpiresAt").value = offer.expiresAt ? String(offer.expiresAt).slice(0, 16) : "";
-      document.getElementById("fieldCheckedAt").value = offer.checkedAt || new Date().toISOString().slice(0, 10);
-      document.getElementById("fieldCoupon").value = offer.coupon || "";
-      document.getElementById("fieldTag").value = offer.tag || "";
-      document.getElementById("fieldGroupKey").value = offer.groupKey || "";
-      document.getElementById("fieldDescription").value = offer.description || "";
-      document.getElementById("fieldImage").value = offer.image || "";
-      document.getElementById("fieldFeatured").checked = asDuplicate ? false : Boolean(offer.featured);
-      document.getElementById("fieldActive").checked = Boolean(offer.active);
-      document.getElementById("formHeading").textContent = asDuplicate ? "Duplicar Promoção" : "Editar Promoção";
-      document.getElementById("btnCancelEdit").classList.remove("hidden");
-      updateDiscountPreview();
-    }
-
-    function buildJsonLdObject() {
-      const siteUrl = (state.brand.siteUrl || "https://centralkey.pages.dev").trim().replace(/\/+$/, "");
-      const active = getLiveActiveOffers();
-      const elements = active.map((o, i) => {
-        const prod = {
-          "@type": "Product",
-          name: o.title,
-          category: `Video Games > ${o.category || "Outro"}`,
-          offers: {
-            "@type": "Offer",
-            priceCurrency: "BRL",
-            price: Number(o.promoPrice || 0).toFixed(2),
-            availability: "https://schema.org/InStock",
-            url: `${siteUrl}/#oferta-${o.id}`,
-            seller: { "@type": "Organization", name: o.store }
-          }
-        };
-        if (o.description) prod.description = o.description;
-        if (o.image && /^https?:\/\//i.test(o.image)) prod.image = o.image;
-        return { "@type": "ListItem", position: i + 1, item: prod };
-      });
-      return {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebSite",
-            name: state.brand.name,
-            url: `${siteUrl}/`,
-            description: state.brand.subtitle,
-            inLanguage: "pt-BR"
-          },
-          {
-            "@type": "ItemList",
-            name: `Promoções de jogos de PC — ${state.brand.name}`,
-            numberOfItems: elements.length,
-            itemListElement: elements
-          }
-        ]
-      };
-    }
-
-    function downloadFile(filename, content, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    // Exporta index.html limpo pronto para arrastar no Netlify Drop
-    function exportUpdatedHtml() {
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll("[data-bard-client-injected]").forEach((el) => el.remove());
-
-      // Remove scripts injetados em tempo de execução pelo GTM para não duplicar no HTML salvo
-      clone.querySelectorAll('script[src*="googletagmanager.com/gtm.js"], script[src*="googletagmanager.com/gtag/js"]').forEach((el) => el.remove());
-
-      // Garante que elementos de admin e modais saiam ocultos para visitantes
-      ["#adminModal", "#adminModeBar", "#btnOpenAdmin", "#directOfferNotice", "#channelFloatingWrap"].forEach((sel) => {
-        const el = clone.querySelector(sel);
-        if (el) { el.classList.add("hidden"); el.classList.remove("flex"); }
-      });
-      ["#confirmModal", "#shareModal"].forEach((sel) => {
-        const el = clone.querySelector(sel);
-        if (el) { el.classList.add("hidden"); el.classList.remove("flex"); }
-      });
-      ["#toastContainer", "#offersGrid", "#flashDealContainer", "#adminOffersList"].forEach((sel) => {
-        const el = clone.querySelector(sel);
-        if (el) el.innerHTML = "";
-      });
-
-      // Atualiza tags SEO e JSON-LD estático no HTML exportado
-      const siteUrl = (state.brand.siteUrl || "").trim().replace(/\/+$/, "");
-      if (siteUrl) {
-        const can = clone.querySelector('link[rel="canonical"]');
-        if (can) can.setAttribute("href", `${siteUrl}/`);
-        const ogUrl = clone.querySelector('meta[property="og:url"]');
-        if (ogUrl) ogUrl.setAttribute("content", `${siteUrl}/`);
-        const ogImg = clone.querySelector('meta[property="og:image"]');
-        if (ogImg) ogImg.setAttribute("content", `${siteUrl}/og-cover.jpg`);
-        const twImg = clone.querySelector('meta[name="twitter:image"]');
-        if (twImg) twImg.setAttribute("content", `${siteUrl}/og-cover.jpg`);
+    function applyCookieConsent(status) {
+      const granted = status === "granted";
+      try { localStorage.setItem(COOKIE_CONSENT_KEY, granted ? "granted" : "denied"); } catch (e) {}
+      if (typeof window.gtag === "function") {
+        window.gtag("consent", "update", {
+          analytics_storage: granted ? "granted" : "denied",
+          ad_storage: granted ? "granted" : "denied",
+          ad_user_data: granted ? "granted" : "denied",
+          ad_personalization: granted ? "granted" : "denied"
+        });
       }
-      const jsonLdEl = clone.querySelector("#seoJsonLd");
-      if (jsonLdEl) {
-        jsonLdEl.textContent = JSON.stringify(buildJsonLdObject()).replace(/<\/script/gi, "<\\/script");
-      }
-
-      const fullDoc = "<!DOCTYPE html>\n" + clone.outerHTML;
-      const serialized = JSON.stringify(state, null, 2).replace(/<\/script/gi, "<\\/script");
-      const updated = fullDoc.replace(
-        /\/\/ EMBEDDED_INITIAL_DATA_START[\s\S]*?\/\/ EMBEDDED_INITIAL_DATA_END/,
-        `// EMBEDDED_INITIAL_DATA_START\n    const INITIAL_DATA = ${serialized};\n    // EMBEDDED_INITIAL_DATA_END`
-      );
-      downloadFile("index.html", updated, "text/html;charset=utf-8");
-      showToast("index.html limpo baixado! Arraste no Netlify.");
+      document.getElementById("cookieBanner").classList.add("hidden");
     }
 
-    // Importação em lote via JSON colado ou arquivo
-    function applyBulkJson(rawText, mode = "merge") {
-      try {
-        const parsed = JSON.parse(String(rawText || "").trim());
-        let incomingOffers = [];
-        let incomingBrand = null;
-
-        if (Array.isArray(parsed)) {
-          incomingOffers = parsed;
-        } else if (parsed && Array.isArray(parsed.offers)) {
-          incomingOffers = parsed.offers;
-          if (parsed.brand && typeof parsed.brand === "object") incomingBrand = parsed.brand;
-        } else {
-          throw new Error("Formato inválido");
-        }
-
-        const normalized = incomingOffers.map((o, i) => normalizeOffer(o, i));
-
-        if (mode === "replace") {
-          state = normalizeState({
-            brand: incomingBrand || state.brand,
-            offers: normalized
-          });
-          saveState();
-          renderAll();
-          showToast(`Catálogo substituído (${normalized.length} ofertas)!`);
-        } else {
-          const byId = new Map(state.offers.map((o) => [o.id, o]));
-          let added = 0, updatedCount = 0;
-          for (const item of normalized) {
-            if (byId.has(item.id)) {
-              const idx = state.offers.findIndex((o) => o.id === item.id);
-              state.offers[idx] = item;
-              updatedCount++;
-            } else {
-              state.offers.unshift(item);
-              added++;
-            }
-          }
-          if (incomingBrand) {
-            state.brand = Object.assign({}, state.brand, incomingBrand);
-          }
-          saveState();
-          renderAll();
-          showToast(`Importado: ${added} novas, ${updatedCount} atualizadas!`);
-        }
-        return true;
-      } catch (err) {
-        showToast("JSON inválido. Confira aspas, colchetes e vírgulas.", "error");
-        return false;
+    function initCookieBanner() {
+      let saved = null;
+      try { saved = localStorage.getItem(COOKIE_CONSENT_KEY); } catch (e) {}
+      if (!saved) {
+        document.getElementById("cookieBanner").classList.remove("hidden");
       }
     }
 
@@ -4053,19 +1554,6 @@
     // EVENTOS GLOBAIS (DELEGAÇÃO DE CLIQUES)
     // =========================================================================
     document.addEventListener("click", (e) => {
-      const tabBtn = e.target.closest("[data-admin-tab]");
-      if (tabBtn) {
-        switchAdminTab(tabBtn.dataset.adminTab);
-        return;
-      }
-
-      const themeBtn = e.target.closest("[data-theme-choice]");
-      if (themeBtn) {
-        state.brand.theme = themeBtn.dataset.themeChoice;
-        applyTheme();
-        return;
-      }
-
       const actionEl = e.target.closest("[data-action]");
       if (!actionEl) return;
       const action = actionEl.dataset.action;
@@ -4074,39 +1562,6 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (action === "scroll-offers") {
         document.getElementById("offersSection").scrollIntoView({ behavior: "smooth" });
-      } else if (action === "open-admin") {
-        openAdmin("offers");
-      } else if (action === "open-brand-tab") {
-        openAdmin("brand");
-      } else if (action === "open-paste-json") {
-        openAdmin("publish");
-        setTimeout(() => document.getElementById("pasteJsonTextarea").focus(), 120);
-      } else if (action === "close-admin") {
-        closeAdmin();
-      } else if (action === "exit-admin-mode") {
-        isAdminMode = false;
-        try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (err) {}
-        if ((window.location.hash || "").toLowerCase() === "#admin") {
-          history.replaceState(null, "", window.location.pathname + window.location.search);
-        }
-        closeAdmin();
-        state = loadState();
-        renderAll();
-        showToast("Você voltou para a visão de visitante.");
-      } else if (action === "reset-local-draft") {
-        openConfirmModal(
-          "Recarregar versão publicada",
-          "Isso descarta as alterações salvas só neste navegador e recarrega o INITIAL_DATA publicado.",
-          () => {
-            try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
-            state = normalizeState(INITIAL_DATA);
-            renderAll();
-            showToast("Rascunho local descartado.");
-          }
-        );
-      } else if (action === "open-new-offer") {
-        resetOfferForm();
-        openAdmin("form");
       } else if (action === "toggle-search-tab") {
         activeMainTab = activeMainTab === "pesquisar" ? "vitrine" : "pesquisar";
         renderSearchTabUI();
@@ -4200,9 +1655,6 @@
         const url = actionEl.dataset.url || "";
         if (url) copyText(url, "Link direto no site copiado!");
         closeShareModal();
-      } else if (action === "copy-post") {
-        const offer = state.offers.find((o) => o.id === actionEl.dataset.id);
-        if (offer) copyText(buildPostText(offer, true), "Legenda pronta copiada!");
       } else if (action === "toggle-favorite") {
         const id = actionEl.dataset.id;
         if (favorites.has(id)) {
@@ -4219,120 +1671,24 @@
       } else if (action === "track-click") {
         const offer = state.offers.find((o) => o.id === actionEl.dataset.id);
         if (offer) trackOfferClick(offer);
-      } else if (action === "edit-offer") {
-        const offer = state.offers.find((o) => o.id === actionEl.dataset.id);
-        if (offer) {
-          populateOfferForm(offer, false);
-          openAdmin("form");
-        }
-      } else if (action === "duplicate-offer") {
-        const offer = state.offers.find((o) => o.id === actionEl.dataset.id);
-        if (offer) {
-          populateOfferForm(offer, true);
-          openAdmin("form");
-          showToast("Oferta duplicada no formulário — ajuste e salve.");
-        }
-      } else if (action === "toggle-active") {
-        const offer = state.offers.find((o) => o.id === actionEl.dataset.id);
-        if (offer) {
-          offer.active = !offer.active;
-          saveState();
-          renderAll();
-          showToast(offer.active ? "Jogo ativado na vitrine." : "Jogo pausado.");
-        }
-      } else if (action === "delete-offer") {
-        const offer = state.offers.find((o) => o.id === actionEl.dataset.id);
-        if (offer) {
-          openConfirmModal("Excluir promoção", `Deseja remover "${offer.title}"?`, () => {
-            state.offers = state.offers.filter((item) => item.id !== offer.id);
-            saveState();
-            renderAll();
-            showToast("Promoção removida.");
-          });
-        }
-      } else if (action === "add-custom-store") {
-        const name = document.getElementById("newStoreName").value.trim();
-        const domain = document.getElementById("newStoreDomain").value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
-        const params = document.getElementById("newStoreParams").value.trim().replace(/^\?/, "");
-        if (!name || !domain) {
-          showToast("Informe nome e domínio da loja.", "error");
-          return;
-        }
-        state.brand.customStores = state.brand.customStores || [];
-        state.brand.customStores.push({ name, domain, params });
-        document.getElementById("newStoreName").value = "";
-        document.getElementById("newStoreDomain").value = "";
-        document.getElementById("newStoreParams").value = "";
-        saveState();
-        renderStoreSelects();
-        renderCustomStoresAdmin();
-        showToast(`Loja "${name}" adicionada!`);
-      } else if (action === "remove-custom-store") {
-        const idx = Number(actionEl.dataset.index);
-        if (Number.isInteger(idx) && state.brand.customStores && state.brand.customStores[idx]) {
-          state.brand.customStores.splice(idx, 1);
-          saveState();
-          renderStoreSelects();
-          renderCustomStoresAdmin();
-          showToast("Loja removida.");
-        }
-      } else if (action === "import-paste-merge") {
-        const ta = document.getElementById("pasteJsonTextarea");
-        if (applyBulkJson(ta.value, "merge")) ta.value = "";
-      } else if (action === "import-paste-replace") {
-        const ta = document.getElementById("pasteJsonTextarea");
-        openConfirmModal("Substituir catálogo", "Isso substitui todas as ofertas atuais pelo JSON colado.", () => {
-          if (applyBulkJson(ta.value, "replace")) ta.value = "";
-        });
-      } else if (action === "merge-legacy-v13") {
-        try {
-          const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
-          if (raw && applyBulkJson(raw, "merge")) {
-            localStorage.removeItem(LEGACY_STORAGE_KEY);
-            syncAdminVisibility();
-          }
-        } catch (err) {}
-      } else if (action === "reset-form") {
-        resetOfferForm();
-      } else if (action === "download-html") {
-        exportUpdatedHtml();
-      } else if (action === "export-json") {
-        downloadFile("central-key-backup.json", JSON.stringify(state, null, 2), "application/json");
-        showToast("Backup JSON exportado!");
-      } else if (action === "cancel-confirm") {
-        closeConfirmModal();
+      } else if (action === "accept-cookies") {
+        applyCookieConsent("granted");
+      } else if (action === "reject-cookies") {
+        applyCookieConsent("denied");
+      } else if (action === "open-cookie-banner") {
+        document.getElementById("cookieBanner").classList.remove("hidden");
       }
     });
 
-    // Atalho secreto de teclado (Ctrl+Shift+A) e tecla Escape para fechar modais
     document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
-        e.preventDefault();
-        isAdminMode = true;
-        try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (err) {}
-        state = loadState();
-        renderAll();
-        openAdmin("offers");
-      } else if (e.key === "Escape") {
+      if (e.key === "Escape") {
         closeShareModal();
-        closeConfirmModal();
       }
     });
 
     window.addEventListener("hashchange", () => handleHashRoute(false));
 
-    document.getElementById("confirmOkBtn").addEventListener("click", () => {
-      const cb = pendingConfirmCallback;
-      closeConfirmModal();
-      if (typeof cb === "function") cb();
-    });
-
     document.getElementById("searchInputTab").addEventListener("input", (e) => handleSearch(e.target.value));
-    document.getElementById("adminSearchInput").addEventListener("input", (e) => {
-      adminSearchQuery = e.target.value;
-      renderAdminList();
-      if (window.lucide) window.lucide.createIcons();
-    });
     document.getElementById("storeFilter").addEventListener("change", (e) => {
       filters.store = e.target.value;
       renderOffersGrid();
@@ -4344,136 +1700,42 @@
       if (window.lucide) window.lucide.createIcons();
     });
 
-    // Detecção automática da loja ao digitar ou colar URL
-    document.getElementById("fieldUrl").addEventListener("input", (e) => {
-      const detected = detectStoreFromUrl(e.target.value);
-      const hint = document.getElementById("urlDetectHint");
-      if (detected) {
-        document.getElementById("fieldStore").value = detected;
-        if (detected === "Instant Gaming" && !document.getElementById("fieldId").value) {
-          document.getElementById("fieldApproxPrice").checked = true;
-        }
-        hint.textContent = `Loja detectada automaticamente: ${detected}. Parâmetros de afiliado aplicados por safeUrl().`;
-      } else {
-        hint.textContent = "Os parâmetros de afiliado são aplicados automaticamente por safeUrl().";
-      }
-    });
-
-    document.getElementById("fieldOriginalPrice").addEventListener("input", updateDiscountPreview);
-    document.getElementById("fieldPromoPrice").addEventListener("input", updateDiscountPreview);
-
-    document.getElementById("fieldImageFile").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById("fieldImage").value = String(reader.result || "");
-        document.getElementById("imageUploadStatus").textContent = `Capa carregada: ${file.name}`;
-        showToast("Capa carregada!");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Salvar oferta (mantém URL limpa para safeUrl() aplicar o afiliado dinamicamente)
-    document.getElementById("offerForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const id = document.getElementById("fieldId").value.trim();
-      const payload = normalizeOffer({
-        id: id || `game-${Date.now()}`,
-        title: document.getElementById("fieldTitle").value.trim(),
-        url: document.getElementById("fieldUrl").value.trim(),
-        store: document.getElementById("fieldStore").value,
-        category: document.getElementById("fieldCategory").value,
-        originalPrice: Number(document.getElementById("fieldOriginalPrice").value) || 0,
-        promoPrice: Number(document.getElementById("fieldPromoPrice").value) || 0,
-        approxPrice: document.getElementById("fieldApproxPrice").checked,
-        eurRef: document.getElementById("fieldEurRef").value.trim(),
-        expiresAt: document.getElementById("fieldExpiresAt").value.trim(),
-        checkedAt: document.getElementById("fieldCheckedAt").value.trim(),
-        coupon: document.getElementById("fieldCoupon").value.trim().toUpperCase(),
-        tag: document.getElementById("fieldTag").value.trim(),
-        groupKey: document.getElementById("fieldGroupKey").value.trim().toLowerCase(),
-        description: document.getElementById("fieldDescription").value.trim(),
-        image: document.getElementById("fieldImage").value.trim(),
-        featured: document.getElementById("fieldFeatured").checked,
-        active: document.getElementById("fieldActive").checked,
-        createdAt: Date.now()
-      });
-
-      if (id) {
-        const idx = state.offers.findIndex((o) => o.id === id);
-        if (idx !== -1) {
-          payload.clicks = state.offers[idx].clicks || 0;
-          payload.createdAt = state.offers[idx].createdAt || Date.now();
-          state.offers[idx] = payload;
-        }
-        showToast("Promoção atualizada! Lembre de baixar o index.html.");
-      } else {
-        payload.clicks = 0;
-        state.offers.unshift(payload);
-        showToast("Nova promoção salva no rascunho!");
-      }
-
-      saveState();
-      resetOfferForm();
-      renderAll();
-      switchAdminTab("offers");
-    });
-
-    document.getElementById("brandForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.brand.name = document.getElementById("brandNameInput").value.trim() || "Central Key";
-      state.brand.badge = document.getElementById("brandBadgeInput").value.trim();
-      state.brand.headline = document.getElementById("brandHeadlineInput").value.trim() || "Ofertas de jogos";
-      state.brand.subtitle = document.getElementById("brandSubtitleInput").value.trim();
-      state.brand.siteUrl = document.getElementById("brandSiteUrlInput").value.trim().replace(/\/+$/, "");
-      state.brand.nuuvemParams = document.getElementById("brandNuuvemParamsInput").value.trim().replace(/^\?/, "");
-      state.brand.instantGamingParams = document.getElementById("brandInstantParamsInput").value.trim().replace(/^\?/, "");
-      state.brand.channelPlatform = document.getElementById("brandChannelPlatformInput").value;
-      state.brand.channelLabel = document.getElementById("brandChannelLabelInput").value.trim() || "Entrar no Canal de Ofertas";
-      state.brand.channelUrl = document.getElementById("brandChannelUrlInput").value.trim();
-      saveState();
-      renderAll();
-      showToast("Configurações salvas! Baixe o index.html para publicar.");
-    });
-
-    document.getElementById("importJsonInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        applyBulkJson(String(reader.result || ""), "replace");
-      };
-      reader.readAsText(file);
-      e.target.value = "";
-    });
-
-    // Envio do formulário de alertas via Netlify Forms (fetch)
+    // Envio do formulário de alertas via Web3Forms
     document.getElementById("newsletterForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const form = e.target;
       const btn = document.getElementById("newsletterBtn");
       const email = document.getElementById("newsletterEmail").value.trim();
-      if (!email) return;
+      const accessKey = String((state && state.brand && state.brand.newsletterAccessKey) || "").trim();
+      const botcheck = Boolean(document.getElementById("newsletterBotcheck").checked);
+      if (!email || !accessKey) return;
 
       btn.disabled = true;
       btn.textContent = "Enviando...";
 
-      const body = new URLSearchParams(new FormData(form)).toString();
-      fetch("/", {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          email,
+          subject: "Novo cadastro - Central Key",
+          botcheck
+        })
       })
-        .then((res) => {
-          if (!res.ok) throw new Error("HTTP " + res.status);
+        .then(async (res) => {
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || !json.success) throw new Error("Falha no envio");
           form.reset();
-          showToast("E-mail cadastrado! Você receberá as melhores ofertas.");
+          showToast("Cadastro recebido!");
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: "newsletter_signup" });
         })
         .catch(() => {
-          showToast("Funciona após publicar no Netlify Drop (Netlify Forms).", "error");
+          showToast("Não foi possível cadastrar agora. Tente novamente mais tarde.", "error");
         })
         .finally(() => {
           btn.disabled = false;
@@ -4483,6 +1745,7 @@
 
     // Inicialização
     renderAll();
+    initCookieBanner();
     handleHashRoute(true);
     setInterval(refreshCountdowns, 30000);
   </script>

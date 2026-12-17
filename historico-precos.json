@@ -10,12 +10,16 @@
     ]
   },
   "nuu-0912-2": {
-    "lowestPrice": 125.58,
-    "lowestAt": "2026-12-09",
+    "lowestPrice": 118.9,
+    "lowestAt": "2026-12-17",
     "history": [
       {
         "price": 125.58,
         "date": "2026-12-09"
+      },
+      {
+        "price": 118.9,
+        "date": "2026-12-17"
       }
     ]
   },
@@ -46,6 +50,10 @@
       {
         "price": 34.9,
         "date": "2026-12-09"
+      },
+      {
+        "price": 39.26,
+        "date": "2026-12-17"
       }
     ]
   },
@@ -220,12 +228,16 @@
     ]
   },
   "nuu-0712-12": {
-    "lowestPrice": 11.99,
-    "lowestAt": "2026-12-07",
+    "lowestPrice": 10.9,
+    "lowestAt": "2026-12-17",
     "history": [
       {
         "price": 11.99,
         "date": "2026-12-07"
+      },
+      {
+        "price": 10.9,
+        "date": "2026-12-17"
       }
     ]
   },
@@ -646,6 +658,10 @@
       {
         "price": 99.99,
         "date": "2026-12-07"
+      },
+      {
+        "price": 109.9,
+        "date": "2026-12-17"
       }
     ]
   },
@@ -656,16 +672,24 @@
       {
         "price": 84.97,
         "date": "2026-12-07"
+      },
+      {
+        "price": 89.9,
+        "date": "2026-12-17"
       }
     ]
   },
   "game-6": {
-    "lowestPrice": 119.9,
-    "lowestAt": "2026-12-07",
+    "lowestPrice": 109.9,
+    "lowestAt": "2026-12-17",
     "history": [
       {
         "price": 119.9,
         "date": "2026-12-07"
+      },
+      {
+        "price": 109.9,
+        "date": "2026-12-17"
       }
     ]
   },
@@ -690,12 +714,16 @@
     ]
   },
   "game-9": {
-    "lowestPrice": 48.92,
-    "lowestAt": "2026-12-09",
+    "lowestPrice": 47.9,
+    "lowestAt": "2026-12-17",
     "history": [
       {
         "price": 48.92,
         "date": "2026-12-09"
+      },
+      {
+        "price": 47.9,
+        "date": "2026-12-17"
       }
     ]
   },
@@ -756,6 +784,126 @@
       {
         "price": 8.39,
         "date": "2026-12-07"
+      }
+    ]
+  },
+  "nuu-nat-1": {
+    "lowestPrice": 148.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 148.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-2": {
+    "lowestPrice": 160.99,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 160.99,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-3": {
+    "lowestPrice": 154.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 154.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-4": {
+    "lowestPrice": 149.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 149.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-5": {
+    "lowestPrice": 149.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 149.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-6": {
+    "lowestPrice": 139.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 139.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-7": {
+    "lowestPrice": 129.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 129.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-8": {
+    "lowestPrice": 129.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 129.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-9": {
+    "lowestPrice": 119.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 119.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-10": {
+    "lowestPrice": 119.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 119.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-11": {
+    "lowestPrice": 84.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 84.9,
+        "date": "2026-12-17"
+      }
+    ]
+  },
+  "nuu-nat-12": {
+    "lowestPrice": 69.9,
+    "lowestAt": "2026-12-17",
+    "history": [
+      {
+        "price": 69.9,
+        "date": "2026-12-17"
       }
     ]
   }
