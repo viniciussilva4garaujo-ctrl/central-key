@@ -6,18 +6,45 @@ on:
     - cron: '0 10 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  disparar-netlify:
+  atualizar-e-implantar:
     runs-on: ubuntu-latest
     steps:
-      - name: Verificar se o Build Hook está configurado
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Atualizar histórico de preços
+        env:
+          TZ: America/Sao_Paulo
+        run: node build.mjs
+
+      - name: Commitar histórico de preços se houve mudança
         run: |
-          if [ -z "${{ secrets.NETLIFY_BUILD_HOOK }}" ]; then
-            echo "::error::Segredo NETLIFY_BUILD_HOOK não configurado em Settings > Secrets and variables > Actions."
-            exit 1
+          if ! git diff --quiet -- historico-precos.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add historico-precos.json
+            git commit -m "chore: atualizar histórico de preços [skip ci]"
+            git push
+          else
+            echo "Nenhuma alteração em historico-precos.json."
           fi
 
-      - name: Solicitar novo deploy no Netlify via Build Hook
+      - name: Disparar deploy no Cloudflare Workers
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |
-          curl -fsSL -X POST -d '{}' "${{ secrets.NETLIFY_BUILD_HOOK }}"
-          echo "Deploy diário disparado com sucesso no Netlify!"
+          if [ -z "$CLOUDFLARE_DEPLOY_HOOK" ]; then
+            echo "::error::Segredo CLOUDFLARE_DEPLOY_HOOK não configurado em Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          curl -fsSL -X POST "$CLOUDFLARE_DEPLOY_HOOK"
+          echo "Deploy diário disparado com sucesso no Cloudflare Workers!"
