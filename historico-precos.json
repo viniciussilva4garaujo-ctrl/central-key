@@ -108,12 +108,16 @@
     ]
   },
   "ig-0912-1": {
-    "lowestPrice": 80.38,
-    "lowestAt": "2026-12-09",
+    "lowestPrice": 78.73,
+    "lowestAt": "2026-12-21",
     "history": [
       {
         "price": 80.38,
         "date": "2026-12-09"
+      },
+      {
+        "price": 78.73,
+        "date": "2026-12-21"
       }
     ]
   },
@@ -282,12 +286,16 @@
     ]
   },
   "ig-0712-3": {
-    "lowestPrice": 24.07,
-    "lowestAt": "2026-12-07",
+    "lowestPrice": 23.58,
+    "lowestAt": "2026-12-21",
     "history": [
       {
         "price": 24.07,
         "date": "2026-12-07"
+      },
+      {
+        "price": 23.58,
+        "date": "2026-12-21"
       }
     ]
   },
@@ -312,12 +320,16 @@
     ]
   },
   "ig-0712-6": {
-    "lowestPrice": 6.13,
-    "lowestAt": "2026-12-09",
+    "lowestPrice": 6,
+    "lowestAt": "2026-12-21",
     "history": [
       {
         "price": 6.13,
         "date": "2026-12-09"
+      },
+      {
+        "price": 6,
+        "date": "2026-12-21"
       }
     ]
   },
@@ -332,12 +344,16 @@
     ]
   },
   "ig-0712-8": {
-    "lowestPrice": 62.44,
-    "lowestAt": "2026-12-07",
+    "lowestPrice": 61.15,
+    "lowestAt": "2026-12-21",
     "history": [
       {
         "price": 62.44,
         "date": "2026-12-07"
+      },
+      {
+        "price": 61.15,
+        "date": "2026-12-21"
       }
     ]
   },
@@ -472,12 +488,16 @@
     ]
   },
   "ig-6": {
-    "lowestPrice": 105.14,
-    "lowestAt": "2026-12-05",
+    "lowestPrice": 102.97,
+    "lowestAt": "2026-12-21",
     "history": [
       {
         "price": 105.14,
         "date": "2026-12-05"
+      },
+      {
+        "price": 102.97,
+        "date": "2026-12-21"
       }
     ]
   },
@@ -492,12 +512,16 @@
     ]
   },
   "ig-8": {
-    "lowestPrice": 60.58,
-    "lowestAt": "2026-12-09",
+    "lowestPrice": 59.33,
+    "lowestAt": "2026-12-21",
     "history": [
       {
         "price": 60.58,
         "date": "2026-12-09"
+      },
+      {
+        "price": 59.33,
+        "date": "2026-12-21"
       }
     ]
   },
