@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://centralkey.pages.dev/sitemap.xml
+Sitemap: https://centralkey.jsvpromo.workers.dev/sitemap.xml
