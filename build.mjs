@@ -429,10 +429,7 @@ const checkedDates = activeOffers
 const lastChecked = checkedDates.length > 0 ? checkedDates[checkedDates.length - 1] : today.isoDate;
 const lastCheckedDdmm = formatIsoToDdMm(lastChecked) || today.ddmm;
 
-data.brand.badge =
-  lastChecked === today.isoDate
-    ? `Promoções de hoje • ${today.ddmm}`
-    : `Preços conferidos em ${lastCheckedDdmm}`;
+data.brand.badge = `Promoções de hoje • ${today.ddmm}`;
 
 // Substitui "até XX% OFF" no subtítulo pelo maior desconto real calculado
 if (typeof data.brand.subtitle === 'string' && maxDiscount > 0) {
